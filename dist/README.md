@@ -1,10 +1,13 @@
 Synopsis
+
 Tu incarnes un jeune mage ou une magicienne dans un royaume autrefois prospère, mais désormais en déclin. Une légende raconte qu’un bouclier sacré, capable de restaurer la paix et l’abondance, est caché dans la Forêt des Brumes. Ton objectif est de retrouver ce bouclier perdu, mais le chemin est parsemé de dangers et de choix qui détermineront ton destin.
 
 Début de l'Aventure
+
 Tu te tiens à l’entrée de la Forêt des Brumes, un lieu mystérieux enveloppé de brume et de murmures lointains. Trois chemins se dessinent devant toi, chacun offrant une route différente, mais tous porteurs de promesses et de périls.
 
 1. Le Chemin des Ombres
+
 À l’ouest, le Chemin des Ombres semble absorber la lumière autour de lui, plongeant l’ombre dans une obscurité oppressante. Ce chemin est connu pour être le plus rapide, mais aussi le plus dangereux.
 
 Défi : En avançant sur le Chemin des Ombres, tu ressens une présence malveillante qui t’observe depuis les arbres noirs et tordus. Soudain, un monstre redoutable apparaît, ses yeux brillants de cruauté et ses griffes acérées prêtes à frapper.
