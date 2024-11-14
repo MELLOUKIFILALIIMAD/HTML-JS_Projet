@@ -9,9 +9,23 @@ function showContent(sectionId) {
 
     // Sauvegarder la section actuelle dans sessionStorage
     sessionStorage.setItem("currentSection", sectionId);
-}
+};
 
 // Fonction appelée au chargement de la page
+// Fonction pour appliquer le pseudo dans l'histoire
+function applyPseudo() {
+    // Prendre la valeur du pseudo dans l'input
+    const pseudo = document.getElementById("pseudoInput").value;
+    
+    // Mettre à jour tous les éléments avec l'id "pseudo"
+    document.querySelectorAll(".pseudo").forEach(element => {
+        element.textContent = pseudo;
+    });
+    
+    // Sauvegarder le pseudo dans sessionStorage
+    sessionStorage.setItem("pseudo", pseudo);
+};
+
 window.onload = function() {
 
     // Récupérer l'identifiant de la section sauvegardée dans sessionStorage
@@ -39,20 +53,7 @@ window.onload = function() {
     // Ajouter un écouteur d'événement pour la soumission du formulaire
     document.getElementById("pseudoForm").addEventListener("submit", function(event) {
         event.preventDefault(); // Empêcher le comportement par défaut de soumission du formulaire
-        applyPseudo();          // Appeler la fonction pour appliquer et sauvegarder le pseudo
+        applyPseudo(); // Appeler la fonction pour appliquer et sauvegarder le pseudo
         showContent("Histoire"); // Afficher la section 'Histoire'
     });
-}
-// Fonction pour appliquer le pseudo dans l'histoire
-function applyPseudo() {
-    // Prendre la valeur du pseudo dans l'input
-    const pseudo = document.getElementById("pseudoInput").value;
-
-    // Mettre à jour tous les éléments avec l'id "pseudo"
-    document.querySelectorAll(".pseudo").forEach(element => {
-        element.textContent = pseudo;
-    });
-
-    // Sauvegarder le pseudo dans sessionStorage
-    sessionStorage.setItem("pseudo", pseudo);
-}
+};
