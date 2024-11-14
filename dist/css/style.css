@@ -1,0 +1,104 @@
+/* Main Navigation Link Styling */
+a {
+    text-decoration: unset;
+    color: #FFD700; /* Or doré */
+    background-color: rgba(0, 51, 102, 0.8); /* Bleu profond semi-transparent */
+    border: 2px solid #FFD700; /* Bordure dorée */
+    border-radius: 8px;
+    padding: 5px 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+strong {
+    color: #FFD700;
+    transition: color 0.3s ease;
+}
+
+strong:hover {
+    animation: rainbow 1s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { color: #FF0000; }   /* Red */
+    20% { color: #FF7F00; }   /* Orange */
+    40% { color: #FFFF00; }   /* Yellow */
+    60% { color: #00FF00; }   /* Green */
+    80% { color: #0000FF; }   /* Blue */
+    100% { color: #8B00FF; }  /* Violet */
+}
+
+a:hover {
+    color: white;
+    background-color: #4169E1; /* Bleu royal clair */
+}
+
+ul:hover {
+    border-color: #006400; /* Vert foncé */
+}
+
+/* Section Styling */
+section {
+    border: 2px ridge rgba(255, 255, 255, 0.8); /* Bordure blanche légèrement transparente */
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(0, 51, 102, 0.7); /* Bleu profond semi-transparent */
+    color: rgb(208, 241, 241); /* Texte doré */
+}
+
+/* General Body Styling */
+body {
+    background-image: url('../image/La\ Quete\ du\ Magicien3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #F5FFFA; /* Blanc menthe pour le texte global */
+    font-family: 'Arial', sans-serif;
+}
+
+
+/* Header and Heading Styling */
+h2 {
+    color: #FFD700; /* Or pour les en-têtes */
+    text-align: center;
+}
+
+header {
+    text-align: center;
+    color: #FFD700; /* Texte doré */
+}
+
+/* Button Styling */
+button {
+    text-decoration: none;
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);
+    color: greenyellow;
+    background-color: rgba(42, 99, 70, 0.7);
+    border: 2px solid greenyellow;
+    border-radius: 8px;
+    padding: 8px 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+    opacity: 80%; /* Bleu ciel clair */
+    transform: scale(1.1);
+}
+
+/* Footer Link Styling */
+footer a {
+    color: #FFD700; /* Doré pour les liens du bas de page */
+    text-decoration: none;
+}
+
+a {
+    text-decoration: none;
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);
+    color: greenyellow;
+    background-color: rgba(42, 99, 70, 0.7);
+    border: 2px solid greenyellow;
+    border-radius: 8px;
+    padding: 8px 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
