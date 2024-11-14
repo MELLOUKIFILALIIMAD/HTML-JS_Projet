@@ -25,6 +25,7 @@ Conséquence :
 Si tu parviens à vaincre le monstre, tu gagnes en confiance et avances avec détermination. Sinon, une blessure te rappelle la dangerosité de ce chemin, mais tu continues, bien que plus affaibli.
 
 2. Le Sentier Lumineux
+   
 Au centre, le Sentier Lumineux semble baigné d’une lumière douce et apaisante, mais cette tranquillité est trompeuse. Ce chemin est souvent emprunté par des voyageurs, mais attire également des bandits en quête de butin.
 
 Défi : Après quelques minutes de marche, tu aperçois un groupe de bandits qui bloquent ton passage. Le chef des bandits s’approche, te dévisageant avec un sourire malveillant.
