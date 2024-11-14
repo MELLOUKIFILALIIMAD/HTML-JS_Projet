@@ -4,35 +4,46 @@
     <meta charset="UTF-8">
     <title>La Quête Du Magicien</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/index.js" defer></script>
 </head>
 <body>
-    <!-- Boutons de Navigation -->
-    <div>
-        <button>Accueil</button>
-        <button>Histoire</button>
-        <button>Aide</button>
-        <button>Jeu</button>
+    <!-- Bouttons de Navigation -->
+    <div id="navigation">
+        <button onclick="showContent('Accueil')">Accueil</button>
+        <button onclick="showContent('Histoire')">Histoire</button>
+        <button onclick="showContent('Aide')">Aide</button>
+        <button onclick="showContent('Jeu')">Jeu</button>
     </div>
 
-    <div>
-        <div class="content-section">
-            <section>
+    <!-- Content Area -->
+    <div id="content">
+        <div id="Accueil" class="content-section">
+            <section id="home">
                 <h2>Accueil</h2>
                 <p>Bienvenue dans le jeu <strong>"La Quête Du Magicien"</strong></p>
             </section>
 
+            <section id="formulaire">
+                <h2>Formulaire</h2>
+                <form id="pseudoForm">
+                    <label for="pseudoInput">Entrez votre pseudo :</label>
+                    <input type="text" id="pseudoInput" placeholder="Entrez votre pseudo">
+                    <a onclick="applyPseudo(), showContent('Histoire')" class="button-link">Valider</a>
+                </form>
+            </section>
         </div>
-        <div class="content-section">
+        <div id="Histoire" class="content-section">
             <main>          
-                <section>
+                <!-- Histoire avec des éléments dynamiques pour afficher le pseudo -->
+                <section id="histoire">
                     <h2>Synopsis</h2>
                     <p>
-                        Tu incarne un jeune mage ou une magicienne dans un royaume autrefois prospère mais désormais en déclin. Une légende raconte qu’un bouclier sacré, capable de restaurer la paix et l’abondance, est caché dans la Forêt des Brumes. L'objectif est de retrouver ce bouclier perdu, mais le chemin est parsemé de dangers et de choix qui détermineront ton destin.
+                        <span id="pseudo"></span> incarne un jeune mage ou une magicienne dans un royaume autrefois prospère mais désormais en déclin. Une légende raconte qu’un bouclier sacré, capable de restaurer la paix et l’abondance, est caché dans la Forêt des Brumes. L'objectif de <span id="pseudo"></span> est de retrouver ce bouclier perdu, mais le chemin est parsemé de dangers et de choix qui détermineront son destin.
                     </p>
                     <h2>Déroulement de l’Histoire</h2>
                     <h3>Début de l’aventure :</h3>
                     <p>
-                        Tu te tiens à l’entrée de la Forêt des Brumes. Trois chemins se présentent à lui :
+                        <span id="pseudo"></span> se tient à l’entrée de la Forêt des Brumes. Trois chemins se présentent à lui :
                     </p>
                     <ul>
                         <li><strong>Le Chemin des Ombres</strong> à l’ouest, réputé pour être dangereux mais plus rapide.</li>
@@ -41,39 +52,39 @@
                     </ul>
                 
                     <h3>Première Décision Cruciale :</h3>
-                    <p>Selon le chemin que Tu choisis, tu es confronté à des défis différents.</p>
+                    <p>Selon le chemin que <span id="pseudo"></span> choisit, il est confronté à des défis différents.</p>
                     <ul>
-                        <li><strong>Chemin des Ombres :</strong> Tu rencontre un monstre redoutable. Seuls les personnages forts peuvent le vaincre. Sinon, il peut essayer de fuir, mais cela comporte des risques.</li>
-                        <li><strong>Sentier Lumineux :</strong> Si tu es intelligent, tu peux les convaincre de le laisser passer, sinon tu devra te battre.</li>
-                        <li><strong>Voie des Ancêtres :</strong> En suivant ce chemin, tu découvre une ancienne stèle qui révèle un indice sur l’emplacement du bouclier. Si tu es agile, tu réussis à éviter les pièges de cette route.</li>
+                        <li><strong>Chemin des Ombres :</strong> <span id="pseudo"></span> rencontre un monstre redoutable. Seuls les personnages forts peuvent le vaincre. Sinon, il peut essayer de fuir, mais cela comporte des risques.</li>
+                        <li><strong>Sentier Lumineux :</strong> Un groupe de bandits apparaît et demande de l’or à <span id="pseudo"></span>. Si il est intelligent, il peut les convaincre de le laisser passer, sinon il devra se battre.</li>
+                        <li><strong>Voie des Ancêtres :</strong> En suivant ce chemin, <span id="pseudo"></span> découvre une ancienne stèle qui révèle un indice sur l’emplacement du bouclier. Si il est agile, il réussit à éviter les pièges de cette route.</li>
                     </ul>
                 
                     <h3>Exploration et Enigmes :</h3>
                     <p>
-                        Après avoir réussi la première épreuve, tu pénètres plus profondément dans la forêt. Tu atteins une caverne mystérieuse avec deux entrées. Un ancien texte sur le mur le prévient que l’une des deux entrées mène à une mort certaine.
+                        Après avoir réussi la première épreuve, <span id="pseudo"></span> pénètre plus profondément dans la forêt. Il atteint une caverne mystérieuse avec deux entrées. Un ancien texte sur le mur le prévient que l’une des deux entrées mène à une mort certaine.
                     </p>
                     <ul>
-                        <li><strong>Entrée de gauche :</strong> Un piège se déclenche, et tu perds une partie de ta santé.</li>
-                        <li><strong>Entrée de droite :</strong> tu trouves un parchemin magique qui t'indique l’emplacement du bouclier.</li>
+                        <li><strong>Entrée de gauche :</strong> Un piège se déclenche, et <span id="pseudo"></span> perd une partie de sa santé.</li>
+                        <li><strong>Entrée de droite :</strong> <span id="pseudo"></span> trouve un parchemin magique qui lui indique l’emplacement du bouclier.</li>
                     </ul>
                 
                     <h3>Combat Final :</h3>
                     <p>
-                        Finalement, tu arrives au Temple des Brumes, où le bouclier est caché. Mais pour le récupérer, tu dois affronter un Gardien magique.
+                        Finalement, <span id="pseudo"></span> arrive au Temple des Brumes, où le bouclier est caché. Mais pour le récupérer, il doit affronter un Gardien magique.
                     </p>
                     <ul>
                         <li><strong>Choix :</strong> 
                             <ul>
-                                <li>Si tu as une forte force, tu peux le combattre directement.</li>
-                                <li>Si tu es intelligent, tu peux utiliser le parchemin pour désactiver une partie des pouvoirs du Gardien.</li>
-                                <li>Si tu es agile, tu esquives les attaques du Gardien jusqu’à ce qu’il se fatigue, permettant ainsi à l’emporter.</li>
+                                <li>Si <span id="pseudo"></span> a une forte force, il peut combattre directement.</li>
+                                <li>Si il est intelligent, il peut utiliser le parchemin pour désactiver une partie des pouvoirs du Gardien.</li>
+                                <li>Si il est agile, il esquive les attaques du Gardien jusqu’à ce qu’il se fatigue, permettant ainsi à <span id="pseudo"></span> de l’emporter.</li>
                             </ul>
                         </li>
                     </ul>
                 </section>
             </main>
         </div>
-        <div class="content-section">
+        <div id="Aide" class="content-section">
             <section id="explication">
                     <h2>Aide</h2>
                     <h2>Explication du Jeu Interactif</h2>
@@ -87,7 +98,7 @@
                     <p>Le jeu peut se terminer de plusieurs façons : Victoire si le joueur récupère le bouclier, Échec si le joueur tombe dans un piège ou perd le combat final.</p>
                 </section>
         </div>
-        <div class="content-section">
+        <div id="Jeu" class="content-section">
             <h2>Jouer</h2>
             <a href="./jeu.html">Start The Game</a>
         </div>

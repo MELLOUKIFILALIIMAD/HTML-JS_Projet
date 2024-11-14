@@ -9,6 +9,11 @@ a {
     transition: background-color 0.3s, color 0.3s;
 }
 
+span {
+    font-weight: bold;
+    color: #00ff9d;
+}
+
 strong {
     color: #FFD700;
     transition: color 0.3s ease;
@@ -25,6 +30,12 @@ strong:hover {
     60% { color: #00FF00; }   /* Green */
     80% { color: #0000FF; }   /* Blue */
     100% { color: #8B00FF; }  /* Violet */
+}
+
+
+#navigation {
+    display: flex;
+    justify-content: space-evenly;
 }
 
 a:hover {
@@ -53,6 +64,23 @@ body {
     background-attachment: fixed;
     color: #F5FFFA; /* Blanc menthe pour le texte global */
     font-family: 'Arial', sans-serif;
+}
+
+
+.button-link {
+    display: inline-block;
+    padding: 10px 20px;
+    color: white;
+    background-color: #4CAF50; /* Green background */
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.button-link:hover {
+    background-color: #45a049; /* Darker green on hover */
 }
 
 
