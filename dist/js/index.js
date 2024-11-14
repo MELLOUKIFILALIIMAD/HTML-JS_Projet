@@ -9,9 +9,8 @@ function showContent(sectionId) {
 
     // Sauvegarder la section actuelle dans sessionStorage
     sessionStorage.setItem("currentSection", sectionId);
-};
+}
 
-// Fonction appelée au chargement de la page
 // Fonction pour appliquer le pseudo dans l'histoire
 function applyPseudo() {
     // Prendre la valeur du pseudo dans l'input
@@ -24,10 +23,9 @@ function applyPseudo() {
     
     // Sauvegarder le pseudo dans sessionStorage
     sessionStorage.setItem("pseudo", pseudo);
-};
+}
 
 window.onload = function() {
-
     // Récupérer l'identifiant de la section sauvegardée dans sessionStorage
     const savedSection = sessionStorage.getItem("currentSection");
 
@@ -47,7 +45,6 @@ window.onload = function() {
             element.textContent = savedPseudo;
         });
     }
-
 
     // Si ce code n'existe pas, alors il n'est pas possible de clicker sur "Entrer" pour valider le pseudo et afficher directement la section Histoire
     // Ajouter un écouteur d'événement pour la soumission du formulaire
