@@ -2,7 +2,7 @@
   "name": "testing_template",
   "version": "1.0.0",
   "description": "Package for testing web project",
-  "main": "index.js",
+  "main": "main.js",
   "directories": {
     "doc": "doc"
   },
