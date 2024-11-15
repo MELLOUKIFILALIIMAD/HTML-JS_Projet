@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeu d'Aventure</title>
+    <title>La Quête du Magicien</title>
     <link rel="stylesheet" href="../css/jeu.css">
     <script type="module" src="../js/jeu.js" defer></script>
 </head>
@@ -11,32 +11,25 @@
     <p>
         <span class="pseudo"></span>
     </p>
-    <div id="Home" class="content-section">
-        <!-- Écran de lancement -->
-         <section id="start-screen" >
-             <h1>Bienvenue dans le Jeu "La Quête du Magicien"</h1>
-             <button type="button" id="applyButton">Commencer</button>
-             <button onclick="">test</button>
-         </section>
 
-    </div>
+    <!-- Écran de lancement -->
+    <section id="start-screen" class="content-section">
+        <h1>Bienvenue dans le Jeu "La Quête du Magicien"</h1>
+        <button onclick="showContent('game')">Commencer</button>
+    </section>
 
-    <div id="Jeu" class="content-section">
-        <!-- Section de l'histoire -->
-        <section id="game-section">
-            <h2>Bienvenue, <span class="pseudo"></span> !</h2>
-            <p>Tu te tiens à l'entrée de la Forêt des Brumes...</p>
-            <button onclick="showContent('next-section')">Continuer</button>
-        </section>
-    </div>
+    <!-- Section de l'histoire -->
+    <section id="game" class="content-section">
+        <h2>Bienvenue, <span class="pseudo"></span> !</h2>
+        <p>Tu te tiens à l'entrée de la Forêt des Brumes...</p>
+        <button onclick="showContent('next')">Continuer</button>
+    </section>
 
-    <div id="Attente" class="content-section">
-        <!-- Section suivante -->
-        <section id="next-section" >
-            <h2>Aventure</h2>
-            <p>Le voyage commence vraiment maintenant.</p>
-            <button onclick="showContent('game-section')">Retour</button>
-        </section>
-    </div>
+    <!-- Section suivante -->
+    <section id="next" class="content-section">
+        <h2>Aventure</h2>
+        <p>Le voyage commence vraiment maintenant.</p>
+        <button onclick="showContent('game')">Retour</button>
+    </section>
 </body>
 </html>

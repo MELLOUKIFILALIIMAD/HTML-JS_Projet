@@ -17,7 +17,7 @@ function applyPseudo() {
     document.querySelectorAll(".pseudo").forEach(element => {
         element.textContent = pseudo;
     });
-    sessionStorage.setItem("pseudo", pseudo);  // Save the pseudo to sessionStorage
+    localStorage.setItem("pseudo", pseudo);  // Save the pseudo to sessionStorage
 }
 
 // Explicitly attach functions to the window object if needed globally
@@ -36,7 +36,7 @@ window.onload = function() {
 
     // Récupérer le pseudo sauvegardé dans sessionStorage
     
-    const savedPseudo = sessionStorage.getItem("pseudo");
+    const savedPseudo = localStorage.getItem("pseudo");
     // Si un pseudo est sauvegardé, mettre à jour tous les éléments avec l'id "pseudo" pour afficher ce pseudo
     if (savedPseudo) {
         document.querySelectorAll(".pseudo").forEach(element => {

@@ -1,41 +1,50 @@
-// Ajouter un événement pour démarrer le jeu
-document.getElementById("applyButton").addEventListener("click", () => {
-    showContent("game-section");
-});
-
-// Fonction pour montrer la content-section sélectionnée et cacher le reste
+// Fonction pour afficher la section sélectionnée et cacher le reste
 function showContent(sectionId) {
-    // Cacher toutes les content-sections
+    // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");
-    sections.forEach(section => section.style.display = "none");
-    
-    // Montrer la content-section sélectionnée
-    document.getElementById(sectionId).style.display = "block";
+    sections.forEach(section => (section.style.display = "none"));
 
-    // Sauvegarder la section actuelle dans sessionStorage
-    sessionStorage.setItem("currentSection", sectionId);
+    // Vérifier si la section demandée existe
+    const selectedSection = document.getElementById(sectionId);
+
+    if (selectedSection) {
+        // Afficher la section demandée
+        selectedSection.style.display = "block";
+
+        // Sauvegarder la section actuelle dans sessionStorage
+        sessionStorage.setItem("currentSection", sectionId);
+    } else {
+        console.error(`La section avec l'ID "${sectionId}" n'existe pas sur cette page.`);
+    }
 }
 
+
+// Ajouter la fonction au scope global si nécessaire
 window.showContent = showContent;
 
-window.onload = function() {
-    const savedSection = sessionStorage.getItem("currentSection");
-    if (savedSection) {
-        showContent(savedSection);
-    } else {
-        // Par défaut, afficher l'écran de lancement
-        showContent("start-screen");
-    }
+window.onload = function () {
+    // Charger la dernière section visitée depuis sessionStorage
+        // Charger la dernière section visitée depuis sessionStorage
+        const savedSection = sessionStorage.getItem("currentSection");
+    
+        // Vérifier si la section existe sur cette page
+        const sectionExists = savedSection && document.getElementById(savedSection);
+    
+        if (sectionExists) {
+            // Afficher la section sauvegardée
+            showContent(savedSection);
+        } else {
+            // Par défaut, afficher une section disponible (par exemple "start-screen")
+            console.warn(`La section "${savedSection}" n'existe pas. Affichage de la section par défaut.`);
+            showContent("start-screen");
+        }
+    // Charger le pseudo depuis localStorage
+    const savedPseudo = localStorage.getItem("pseudo");
 
-    // Retrieve the saved pseudo from sessionStorage
-    const savedPseudo = sessionStorage.getItem("pseudo");
-
-    // If a pseudo is saved, update all elements with class "pseudo" to display the pseudo
     if (savedPseudo) {
+        // Mettre à jour tous les éléments de classe "pseudo"
         document.querySelectorAll(".pseudo").forEach(element => {
             element.textContent = savedPseudo;
         });
     }
-
 };
-
