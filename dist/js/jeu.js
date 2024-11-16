@@ -22,20 +22,20 @@ function showContent(sectionId) {
 // Ajouter la fonction au scope global si nécessaire
 window.showContent = showContent;
 
-window.onload = function () {
+window.onload = function() {
     // Charger la dernière section visitée depuis sessionStorage
-        const savedSection = sessionStorage.getItem("currentSection");
-    
-        // Vérifier si la section existe sur cette page
-        const sectionExists = savedSection && document.getElementById(savedSection);
-    
-        if (sectionExists) {
-            // Afficher la section sauvegardée
-            showContent(savedSection);
-        } else {
-            // Par défaut, afficher une section disponible (par exemple "start-screen")
-            showContent("start-screen");
-        }
+    const savedSection = sessionStorage.getItem("currentSection");
+
+    // Vérifier si la section existe sur cette page
+    const sectionExists = savedSection && document.getElementById(savedSection);
+
+    if (sectionExists) {
+        // Afficher la section sauvegardée
+        showContent(savedSection);
+    } else {
+        // Par défaut, afficher une section disponible (par exemple "start-screen")
+        showContent("start-screen");
+    }
     // Charger le pseudo depuis localStorage
     const savedPseudo = localStorage.getItem("pseudo");
 
@@ -45,7 +45,7 @@ window.onload = function () {
             element.textContent = savedPseudo;
         });
     }
-}
+};
 
 document.addEventListener("DOMContentLoaded", () => {
     const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const storedValue = sessionStorage.getItem(stat) || 0;
         input.value = storedValue;
         display.textContent = storedValue;
-        
+
         // Ajouter un écouteur d'événements pour mettre à jour l'affichage et sessionStorage
         input.addEventListener("input", () => {
             display.textContent = input.value;

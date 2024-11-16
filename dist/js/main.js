@@ -3,7 +3,7 @@ function showContent(sectionId) {
     // Cacher toutes les content-sections
     const sections = document.querySelectorAll(".content-section");
     sections.forEach(section => section.style.display = "none");
-    
+
     // Montrer la content-section sélectionnée
     document.getElementById(sectionId).style.display = "block";
 
@@ -34,7 +34,7 @@ function applyPseudo() {
     document.querySelectorAll(".pseudo").forEach(element => {
         element.textContent = pseudo;
     });
-    localStorage.setItem("pseudo", pseudo);  // Save the pseudo to sessionStorage
+    localStorage.setItem("pseudo", pseudo); // Save the pseudo to sessionStorage
 
     // Activer les boutons de changement de section une fois le pseudo défini
     enableSectionButtons();
@@ -56,7 +56,7 @@ window.onload = function() {
 
     // Récupérer le pseudo sauvegardé dans localStorage
     const savedPseudo = localStorage.getItem("pseudo");
-    
+
     // Si un pseudo est sauvegardé, mettre à jour tous les éléments avec l'id "pseudo" pour afficher ce pseudo
     if (savedPseudo) {
         document.querySelectorAll(".pseudo").forEach(element => {
