@@ -23,12 +23,30 @@
         <h2>Bienvenue, <span class="pseudo"></span> !</h2>
         <p>Tu te tiens à l'entrée de la Forêt des Brumes...</p>
         <button onclick="showContent('next')">Continuer</button>
+        <a href="./index.html">Retour au Formulaire</a>
     </section>
 
     <!-- Section suivante -->
     <section id="next" class="content-section">
-        <h2>Aventure</h2>
-        <p>Le voyage commence vraiment maintenant.</p>
+        <h2>Choix des Statistiques</h2>
+        <form action="jeu1.html" method="get" id="statsForm">
+            <div class="stat-row">
+                <label for="Force">Force</label>
+                <input type="range" min="0" max="10" id="Force" name="Force">
+                <span class="stat-value" id="forceValue">5</span>
+            </div>
+            <div class="stat-row">
+                <label for="Intelligence">Intelligence</label>
+                <input type="range" min="0" max="10" id="Intelligence" name="Intelligence">
+                <span class="stat-value" id="intelligenceValue">5</span>
+            </div>
+            <div class="stat-row">
+                <label for="Agilité">Agilité</label>
+                <input type="range" min="0" max="10" id="Agilité" name="Agilité">
+                <span class="stat-value" id="agilitéValue">5</span>
+            </div>
+            <a href="./jeu1.html" class="btn">Continuer</a>
+        </form>
         <button onclick="showContent('game')">Retour</button>
     </section>
 </body>

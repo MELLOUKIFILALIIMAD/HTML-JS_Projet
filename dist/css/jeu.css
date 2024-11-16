@@ -30,11 +30,19 @@ form {
     gap: 10px;
 }
 
-input {
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 5px;
+a {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    color: #fff;
     border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: #555;
 }
 
 button {
@@ -59,11 +67,68 @@ button:hover {
     display: none; /* Par défaut, toutes les sections sont masquées */
 }
 
-#game-section h2, #next-section h2 {
+#game h2, #next h2 {
     font-size: 2rem;
     margin-bottom: 10px;
 }
 
-#game-section p, #next-section p {
+#game p, #next p {
     font-size: 1.2rem;
+}
+
+form {
+    width: 100%;
+    max-width: 400px;
+    background-color: #1e293b;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Stat Row */
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #cbd5e1;
+}
+
+.stat-row label {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.stat-row input[type="range"] {
+    flex: 3;
+    margin: 0 10px;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background: #94a3b8;
+    outline: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.stat-row input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: #0ea5e9;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+}
+
+.stat-row .stat-value {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
 }

@@ -24,7 +24,6 @@ window.showContent = showContent;
 
 window.onload = function () {
     // Charger la dernière section visitée depuis sessionStorage
-        // Charger la dernière section visitée depuis sessionStorage
         const savedSection = sessionStorage.getItem("currentSection");
     
         // Vérifier si la section existe sur cette page
@@ -47,4 +46,24 @@ window.onload = function () {
             element.textContent = savedPseudo;
         });
     }
-};
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
+
+    stats.forEach(stat => {
+        const input = document.getElementById(stat);
+        const display = document.getElementById(`${stat.toLowerCase()}Value`);
+
+        // Récupérer et appliquer la valeur stockée ou définir la valeur par défaut
+        const storedValue = sessionStorage.getItem(stat) || 0;
+        input.value = storedValue;
+        display.textContent = storedValue;
+
+        // Ajouter un écouteur d'événements pour mettre à jour l'affichage et sessionStorage
+        input.addEventListener("input", () => {
+            display.textContent = input.value;
+            sessionStorage.setItem(stat, input.value);
+        });
+    });
+});
