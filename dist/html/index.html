@@ -10,9 +10,9 @@
     <!-- Bouttons de Navigation -->
     <div id="navigation">
         <button onclick="showContent('Accueil')">Accueil</button>
-        <button onclick="showContent('Histoire')">Histoire</button>
-        <button onclick="showContent('Aide')">Aide</button>
-        <button onclick="showContent('Jeu')">Jeu</button>
+        <button class="section-change-btn" onclick="showContent('Histoire')">Histoire</button>
+        <button class="section-change-btn" onclick="showContent('Aide')">Aide</button>
+        <button class="section-change-btn" onclick="showContent('Jeu')">Jeu</button>
     </div>
 
     <!-- Content Area -->
@@ -27,7 +27,7 @@
                 <h2>Formulaire</h2>
                 <form id="pseudoForm">
                     <label for="pseudoInput">Entrez votre pseudo :</label>
-                    <input type="text" id="pseudoInput" placeholder="Entrez votre pseudo">
+                    <input type="text" id="pseudoInput" placeholder="Entrez votre pseudo" required>
                     <button onclick="applyPseudo(), showContent('Histoire')" class="button-link">Valider</button>
                 </form>
             </section>
@@ -41,7 +41,9 @@
                     <p>
                         <span class="pseudo"></span> incarne un jeune mage ou une magicienne dans un royaume autrefois prospère mais désormais en déclin. Une légende raconte qu’un bouclier sacré, capable de restaurer la paix et l’abondance, est caché dans la Forêt des Brumes. L'objectif de <span class="pseudo"></span> est de retrouver ce bouclier perdu, mais le chemin est parsemé de dangers et de choix qui détermineront son destin.
                     </p>
+
                     <h2>Déroulement de l’Histoire</h2>
+
                     <h3>Début de l’aventure :</h3>
                     <p>
                         <span class="pseudo"></span> se tient à l’entrée de la Forêt des Brumes. Trois chemins se présentent à lui :

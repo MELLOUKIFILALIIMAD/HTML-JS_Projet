@@ -8,24 +8,44 @@ function showContent(sectionId) {
     document.getElementById(sectionId).style.display = "block";
 
     // Sauvegarder la section actuelle dans sessionStorage
-    sessionStorage.setItem("currentSection", sectionId);
+    localStorage.setItem("currentSection", sectionId);
 }
 
 // Fonction pour appliquer le pseudo dans l'histoire
+
+// Fonction pour désactiver les boutons de changement de section
+function disableSectionButtons() {
+    const buttons = document.querySelectorAll(".section-change-btn");
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+}
+
+// Fonction pour activer les boutons de changement de section
+function enableSectionButtons() {
+    const buttons = document.querySelectorAll(".section-change-btn");
+    buttons.forEach(button => {
+        button.disabled = false;
+    });
+}
+
 function applyPseudo() {
     const pseudo = document.getElementById("pseudoInput").value;
     document.querySelectorAll(".pseudo").forEach(element => {
         element.textContent = pseudo;
     });
     localStorage.setItem("pseudo", pseudo);  // Save the pseudo to sessionStorage
+
+    // Activer les boutons de changement de section une fois le pseudo défini
+    enableSectionButtons();
 }
 
-// Explicitly attach functions to the window object if needed globally
+// Attachez explicitement des fonctions à l'objet window si nécessaire globalement
 window.showContent = showContent;
 
 window.onload = function() {
     // Récupérer l'identifiant de la section sauvegardée dans sessionStorage
-    const savedSection = sessionStorage.getItem("currentSection");
+    const savedSection = localStorage.getItem("currentSection");
 
     // Si une section est sauvegardée, l'afficher; sinon, afficher la section 'Accueil' par défaut
     if (savedSection) {
@@ -34,14 +54,20 @@ window.onload = function() {
         showContent("Accueil");
     }
 
-    // Récupérer le pseudo sauvegardé dans sessionStorage
-    
+    // Récupérer le pseudo sauvegardé dans localStorage
     const savedPseudo = localStorage.getItem("pseudo");
+    
     // Si un pseudo est sauvegardé, mettre à jour tous les éléments avec l'id "pseudo" pour afficher ce pseudo
     if (savedPseudo) {
         document.querySelectorAll(".pseudo").forEach(element => {
             element.textContent = savedPseudo;
         });
+
+        // Activer les boutons de changement de section si le pseudo existe
+        enableSectionButtons();
+    } else {
+        // Désactiver les boutons de changement de section si aucun pseudo n'est défini
+        disableSectionButtons();
     }
 
     // Ajouter un écouteur d'événement pour la soumission du formulaire

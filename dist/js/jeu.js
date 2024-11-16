@@ -34,7 +34,6 @@ window.onload = function () {
             showContent(savedSection);
         } else {
             // Par défaut, afficher une section disponible (par exemple "start-screen")
-            console.warn(`La section "${savedSection}" n'existe pas. Affichage de la section par défaut.`);
             showContent("start-screen");
         }
     // Charger le pseudo depuis localStorage
@@ -59,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const storedValue = sessionStorage.getItem(stat) || 0;
         input.value = storedValue;
         display.textContent = storedValue;
-
+        
         // Ajouter un écouteur d'événements pour mettre à jour l'affichage et sessionStorage
         input.addEventListener("input", () => {
             display.textContent = input.value;
