@@ -30,23 +30,28 @@
         <section id="next" class="content-section">   
             <h2>Choix des Statistiques</h2>
 
-            <form action="jeu1.html" method="get" id="statsForm">
+            <form action="./jeu1.html" method="get" id="statsForm">
+                <div class="stat-hp">
+                    <label for="Santé">HP</label>
+                    <input type="range" min="0" max="30" name="Santé" id="Santé" disabled>
+                    <span class="santé" id="santéValue"></span>
+                </div>
                 <div class="stat-row">
                     <label for="Force">Force</label>
-                    <input type="range" min="0" max="10" id="Force" name="Force">
-                    <span class="stat-value" id="forceValue">5</span>
+                    <input type="range" min="0" max="10" id="Force" value="0" name="Force">
+                    <span class="stat-value" id="forceValue"></span>
                 </div>
 
                 <div class="stat-row">
                     <label for="Intelligence">Intelligence</label>
                     <input type="range" min="0" max="10" id="Intelligence" name="Intelligence">
-                    <span class="stat-value" id="intelligenceValue">5</span>
+                    <span class="stat-value" id="intelligenceValue"></span>
                 </div>
 
                 <div class="stat-row">
                     <label for="Agilité">Agilité</label>
                     <input type="range" min="0" max="10" id="Agilité" name="Agilité">
-                    <span class="stat-value" id="agilitéValue">5</span>
+                    <span class="stat-value" id="agilitéValue"></span>
                 </div>
 
                 <a href="./jeu1.html" class="btn">Continuer</a>

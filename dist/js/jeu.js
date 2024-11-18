@@ -49,20 +49,48 @@ window.onload = function() {
 
 document.addEventListener("DOMContentLoaded", () => {
     const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
+    const HP = "Santé";
 
+    const hpInput = document.getElementById(HP);
+    const hpDisplay = document.getElementById(`${HP.toLowerCase()}Value`);
+    const initialHP = localStorage.getItem(HP);
+    hpInput.value = initialHP;
+    hpDisplay.textContent = initialHP;
+
+
+    // Mettre à jour la Santé basée sur la Force
+    function updateHP(forceValue) {
+        const newHP = 10 + (forceValue * 2); // HP de base = 10 et 2 HP additionels par point de Force
+        hpInput.value = newHP;
+        hpDisplay.textContent = newHP;
+        localStorage.setItem(HP, newHP);
+    }
+
+    // Initialiser la Santé à base de la force initiale
+    const initialForce = parseInt(document.getElementById("Force").value, 0);
+    // Initialiser l'HP
+    updateHP(initialForce);
+    // Initialiser les stats
     stats.forEach(stat => {
         const input = document.getElementById(stat);
         const display = document.getElementById(`${stat.toLowerCase()}Value`);
 
         // Récupérer et appliquer la valeur stockée ou définir la valeur par défaut
-        const storedValue = sessionStorage.getItem(stat) || 0;
+        const storedValue = localStorage.getItem(stat) || 0;
         input.value = storedValue;
         display.textContent = storedValue;
 
         // Ajouter un écouteur d'événements pour mettre à jour l'affichage et sessionStorage
         input.addEventListener("input", () => {
-            display.textContent = input.value;
-            sessionStorage.setItem(stat, input.value);
+            const value = parseInt(input.value, 0);
+            display.textContent = value;
+            localStorage.setItem(stat, value);
+
+            // Si Force change, mettre à jour Santé
+            if (stat === "Force") {
+                updateHP(value);
+            }
         });
     });
+
 });

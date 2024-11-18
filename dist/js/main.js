@@ -40,6 +40,17 @@ function applyPseudo() {
     enableSectionButtons();
 }
 
+function removePseudo() {
+    document.querySelectorAll(".pseudo").forEach(element => {
+        element.textContent = ""; // Effacer le pseudo affiché
+    });
+    document.getElementById("pseudoInput").value = ""; // Effacer le champs d'input
+    localStorage.removeItem("pseudo"); // Remove pseudo from localStorage
+
+    // Désactiver les boutons de changement de section
+    disableSectionButtons();
+}
+
 // Attachez explicitement des fonctions à l'objet window si nécessaire globalement
 window.showContent = showContent;
 
@@ -75,5 +86,11 @@ window.onload = function() {
         event.preventDefault(); // Empêcher le comportement par défaut de soumission du formulaire
         applyPseudo(); // Appeler la fonction pour appliquer et sauvegarder le pseudo
         showContent("Histoire"); // Afficher la section 'Histoire'
+    });
+
+    document.getElementById("resetPseudo").addEventListener("click", function(event) {
+        event.preventDefault(); // Empêcher le comportement par défaut du bouton
+        removePseudo(); // Supprimer le pseudo
+        showContent("Accueil"); // Maintenir la page d'Accueil en cas de soucis
     });
 };
