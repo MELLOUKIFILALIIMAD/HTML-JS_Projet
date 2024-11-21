@@ -8,57 +8,79 @@
     <script type="module" src="../js/jeu.js" defer></script>
 </head>
 <body>
+    <header>
+        <h1>
+            La Quête du Magicien
+        </h1>
+    </header>
+
+    <div id="prologue" class="section">
+            <h3>
+                Prologue:
+            </h3>
+            <p>
+                Êtes vous le héro <span class="pseudo"></span>? 
+            </p>
+            <p>
+                Aidez nous à conquérir et à retrouver la paix, aidez nous a sauver ce monde Ô héro.
+            </p>
+            <p>
+                Depuis que ce Donjon est apparut, nous n'avons plus été en paix.
+            </p>
+            <p>
+                Vous trouverez un monstre à l'intérieur de ce Donjon, tout nos adventuriers qui y sont entré ne sont jamais resorti, si vous reussissez nous vous donnerons tout ce que vous souhaitez.
+            </p>
+            <p>
+                Nous n'avons pas d'information sur ce monstre puisque toute personne qui y entre doit accomplir le Donjon avant de pouvoir sortir et malheureusement personne ne l'as accomplis.
+            </p>
+            <p>
+                Nous avons décidé de fermer la porte du Donjon, seul le héro peut l'ouvrir et celà en répondant à une énigme.
+            </p>
+            <p>
+                Vous trouverez 2 portes après l'entrée du Donjon, une d'entre elle vous obligera à répondre à l'énigme, l'autre vous permettra d'y entrer directement pour conquérir le Donjon.
+            </p>
+        <button onclick="showContent('donjon')">Continuer</button>
+    </div>
+
+    <div id="donjon" class="section">
+        <h3>
+            Entrée du Donjon
+        </h3>
         <p>
             <span class="pseudo"></span>
         </p>
-        
-        <!-- Écran de lancement -->
-        <section id="start-screen" class="content-section">
-            <h1>Bienvenue dans le Jeu "La Quête du Magicien"</h1>
-            <button onclick="showContent('game')">Commencer</button>
+        <p>
+            Vous y voila enfin devant la porte principale du donjon.
+        </p>
+        <p>
+            L'existence de ce donjon et son annihilation dépendra de vous...
+        </p>
+        <p>
+            ⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠
+        </p>
+        <p>
+            Transmiss-- no..: ···− −−− ··− ···  ··· · ·−· · −−··  −·−· −−− −· − ·−· ·− ·· −· −  ·−−·−  ·−· ··−·· ·−−· −−− −· −·· ·−· ·  ·−−·−  ··− −· ·  −−·− ··− · ··· − ·· −−− −·  ··· ··  ···− −−− ··− ···  −·−· ···· −−− ·· ··· ·· ··· ··· · −−··  ·−·· ·−  ·−−· −−− ·−· − ·  −·· ·  −·· ·−· −−− ·· − · −−··−−  ··· ··  ···− −−− ··− ···  −·−−  ·−· · ··− ··· ·· ··· ··· · −−··  ···− −−− ··− ···  ·− ··− ·−· · −−··  ·− −·−· −·−· ·−··− ···  ·− ··−  −·· −−− −· ·−−− −−− −·  · −  ·− ··−  −··· −−− ··· ···  ··−· ·· −· ·− ·−·· 
+        </p>
+        <p>
+            ⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠
+        </p>
+        <button onclick="showContent('prologue')">Retour</button>
+        <button onclick="showContent('porte1')">Continuer</button>
+    </div>
+
+    <div id="porte" class="section">
+        <button onclick="showContent('donjon')">Retour</button>
+        <section>
+            <img src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
         </section>
-        
-        <!-- Section de l'histoire -->
-        <section id="game" class="content-section">
-            <h2>Bienvenue, <span class="pseudo"></span> !</h2>
-            <p>Tu te tiens à l'entrée de la Forêt des Brumes...</p>
-            <button onclick="showContent('next')">Continuer</button>
-            <a href="./index.html">Retour à la page principale</a>
+
+        <section>
+            <img src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
         </section>
-        
-        <!-- Section suivante -->
-        <section id="next" class="content-section">   
-            <h2>Choix des Statistiques</h2>
-
-            <form action="./jeu1.html" method="get" id="statsForm">
-                <div class="stat-hp">
-                    <label for="Santé">HP</label>
-                    <input type="range" min="0" max="30" name="Santé" id="Santé" disabled>
-                    <span class="santé" id="santéValue"></span>
-                </div>
-                <div class="stat-row">
-                    <label for="Force">Force</label>
-                    <input type="range" min="0" max="10" id="Force" value="0" name="Force">
-                    <span class="stat-value" id="forceValue"></span>
-                </div>
-
-                <div class="stat-row">
-                    <label for="Intelligence">Intelligence</label>
-                    <input type="range" min="0" max="10" id="Intelligence" name="Intelligence">
-                    <span class="stat-value" id="intelligenceValue"></span>
-                </div>
-
-                <div class="stat-row">
-                    <label for="Agilité">Agilité</label>
-                    <input type="range" min="0" max="10" id="Agilité" name="Agilité">
-                    <span class="stat-value" id="agilitéValue"></span>
-                </div>
-
-                <a href="./jeu1.html" class="btn">Continuer</a>
-            </form>
-
-            <button onclick="showContent('game')">Retour</button>
-        </section>
-    </body>
-    </html>
+    </div>
     
+    <div id="jeu" class="section">
+
+    </div>
+</body>
+</html>

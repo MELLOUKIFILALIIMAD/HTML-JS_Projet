@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Quête du Magicien</title>
+    <link rel="stylesheet" href="../css/choix.css">
+    <script type="module" src="../js/choix.js" defer></script>
+</head>
+<body>
+        <p>
+            <span class="pseudo"></span>
+        </p>
+        
+        <!-- Écran de lancement -->
+        <section id="start-screen" class="content-section">
+            <h1>Bienvenue dans le Jeu "La Quête du Magicien"</h1>
+            <button onclick="showContent('game')">Commencer</button>
+        </section>
+        
+        <!-- Section de l'histoire -->
+        <section id="game" class="content-section">
+            <h2>Bienvenue, <span class="pseudo"></span> !</h2>
+            <p>Tu te tiens à l'entrée de la Forêt des Brumes...</p>
+            <button onclick="showContent('next')">Continuer</button>
+            <a href="./index.html">Retour à la page principale</a>
+        </section>
+        
+        <!-- Section suivante -->
+        <section id="next" class="content-section">   
+            <h2>Choix des Statistiques</h2>
+
+            <form action="./jeu1.html" method="get" id="statsForm">
+                <div class="stat-hp">
+                    <label for="Santé">HP</label>
+                    <input type="range" min="0" max="20" name="Santé" id="Santé" disabled>
+                    <span class="santé" id="santéValue"></span>
+                </div>
+                <div class="stat-row">
+                    <label for="Force">Force</label>
+                    <input type="range" min="0" max="5" id="Force" value="0" name="Force">
+                    <span class="stat-value" id="forceValue"></span>
+                </div>
+
+                <div class="stat-row">
+                    <label for="Intelligence">Intelligence</label>
+                    <input type="range" min="0" max="5" id="Intelligence" name="Intelligence">
+                    <span class="stat-value" id="intelligenceValue"></span>
+                </div>
+
+                <div class="stat-row">
+                    <label for="Agilité">Agilité</label>
+                    <input type="range" min="0" max="5" id="Agilité" name="Agilité">
+                    <span class="stat-value" id="agilitéValue"></span>
+                </div>
+
+                <a href="./jeu.html" class="btn">Continuer</a>
+            </form>
+
+            <button onclick="showContent('game')">Retour</button>
+        </section>
+    </body>
+    </html>
+    
