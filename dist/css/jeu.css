@@ -114,3 +114,8 @@ button:hover {
     background-color: rgb(194, 89, 89);
     opacity: 60%;
 }
+
+#indice {
+    display: none; 
+    color: white;
+}

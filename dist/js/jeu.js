@@ -17,6 +17,19 @@ function showContent(sectionId) {
     }
 }
 
+function verifierReponse(event) {
+    event.preventDefault(); // Empêche la soumission par défaut du formulaire
+    const userAnswer = document.getElementById("reponse").value.trim().toLowerCase();
+    const correctAnswer = "souffle";
+
+    if (userAnswer === correctAnswer) {
+        alert("Bravo ! Bonne réponse.");
+        showContent("jeu2"); // Change de section
+    } else {
+        alert("Mauvaise réponse. Essayez encore !");
+        document.getElementById("indice").style.display = "block"; // Affiche l'indice
+    }
+}
 
 window.showContent = showContent;
 
@@ -43,4 +56,6 @@ window.onload = function() {
         });
     }
 
+    const form = document.getElementById("RéponseForm");
+    form.addEventListener("submit", verifierReponse);
 };
