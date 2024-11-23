@@ -55,31 +55,34 @@
         <p>
             L'existence de ce donjon et son annihilation dépendra de vous...
         </p>
-        <p>
+        <p class="rouge">
             ⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠
-        </p>
-        <p>
-            Transmiss-- no..: ···− −−− ··− ···  ··· · ·−· · −−··  −·−· −−− −· − ·−· ·− ·· −· −  ·−−·−  ·−· ··−·· ·−−· −−− −· −·· ·−· ·  ·−−·−  ··− −· ·  −−·− ··− · ··· − ·· −−− −·  ··· ··  ···− −−− ··− ···  −·−· ···· −−− ·· ··· ·· ··· ··· · −−··  ·−·· ·−  ·−−· −−− ·−· − ·  −·· ·  −·· ·−· −−− ·· − · −−··−−  ··· ··  ···− −−− ··− ···  −·−−  ·−· · ··− ··· ·· ··· ··· · −−··  ···− −−− ··− ···  ·− ··− ·−· · −−··  ·− −·−· −·−· ·−··− ···  ·− ··−  −·· −−− −· ·−−− −−− −·  · −  ·− ··−  −··· −−− ··· ···  ··−· ·· −· ·− ·−·· 
-        </p>
-        <p>
+        <br>
+            Transmiss-- ERROR 404..: ···− −−− ··− ···  ··· · ·−· · −−··  −·−· −−− −· − ·−· ·− ·· −· −  ·−−·−  ·−· ··−·· ·−−· −−− −· −·· ·−· ·  ·−−·−  ··− −· ·  −−·− ··− · ··· − ·· −−− −·  ··· ··  ···− −−− ··− ···  −·−· ···· −−− ·· ··· ·· ··· ··· · −−··  ·−·· ·−  ·−−· −−− ·−· − ·  −·· ·  −·· ·−· −−− ·· − · −−··−−  ··· ··  ···− −−− ··− ···  −·−−  ·−· · ··− ··· ·· ··· ··· · −−··  ···− −−− ··− ···  ·− ··− ·−· · −−··  ·− −·−· −·−· ·−··− ···  ·− ··−  −·· −−− −· ·−−− −−− −·  · −  ·− ··−  −··· −−− ··· ···  ··−· ·· −· ·− ·−·· 
+        <br>
             ⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠
         </p>
         <button onclick="showContent('prologue')">Retour</button>
-        <button onclick="showContent('porte1')">Continuer</button>
+        <button onclick="showContent('porte')">Continuer</button>
     </div>
 
     <div id="porte" class="section">
-        <button onclick="showContent('donjon')">Retour</button>
-        <section>
-            <img src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
-        </section>
-
-        <section>
-            <img src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
-        </section>
+        <img onclick="showContent('jeu1')" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
+        <img onclick="showContent('jeu2')" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
+        <button class="retour" onclick="showContent('donjon')">Retour</button>
     </div>
     
-    <div id="jeu" class="section">
+    <div id="jeu1" class="section">
+        <button onclick="showContent('porte')">Retour</button>
+        <form id="Réponse" method="get"></form>
+        <label for="Réponse">Entrez votre réponse</label>
+        <input type="text" placeholder="Réponse" required>
+        <button type="submit">Valider</button>
+
+    </div>
+
+    <div id="jeu2" class="section">
+        <button onclick="showContent('porte')">Retour</button>
 
     </div>
 </body>
