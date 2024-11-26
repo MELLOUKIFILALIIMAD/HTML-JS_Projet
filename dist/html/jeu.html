@@ -6,6 +6,7 @@
     <title>La Quête du Magicien</title>
     <link rel="stylesheet" href="../css/jeu.css">
     <script type="module" src="../js/jeu.js" defer></script>
+    <script type="module" src="../js/jeusuite.js" defer></script>
 </head>
 <body>
     <header>
@@ -76,7 +77,7 @@
 
     <div id="porte" class="section">
         <img onclick="showContent('jeu1')" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
-        <img onclick="showContent('jeu2')" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
+        <img onclick="showContent('accesjeu')" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
         <button class="retour" onclick="showContent('donjon')">Retour</button>
     </div>
     
@@ -109,9 +110,18 @@
 
     </div>
 
-    <div id="jeu2" class="section">
+    <div id="accesjeu" class="section">
+        <form id="Commencer">
+            <button type="button" onclick="showContent('jeu')">Commencer</button>
+        </form>
         <button onclick="showContent('porte')">Retour</button>
 
+    </div>
+
+    <div id="jeu" class="section">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <button id="recommencer"> Recommencer </button>
+        <button onclick="showContent('porte')">Retour</button>
     </div>
 </body>
 </html>

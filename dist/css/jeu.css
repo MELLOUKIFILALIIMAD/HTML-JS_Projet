@@ -119,3 +119,13 @@ button:hover {
     display: none; 
     color: white;
 }
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    background: #000;
+}
+
+#recommencer {
+    display: none;
+}

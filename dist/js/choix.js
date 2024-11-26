@@ -1,3 +1,5 @@
+import { initializeStats } from './stats.js'; // Importer la fonction
+
 // Fonction pour afficher la section sélectionnée et cacher le reste
 function showContent(sectionId) {
     // Cacher toutes les sections
@@ -18,11 +20,10 @@ function showContent(sectionId) {
     }
 }
 
-
 // Ajouter la fonction au scope global si nécessaire
 window.showContent = showContent;
 
-window.onload = function() {
+window.onload = function () {
     // Charger la dernière section visitée depuis sessionStorage
     const savedSection = sessionStorage.getItem("currentSection");
 
@@ -36,6 +37,7 @@ window.onload = function() {
         // Par défaut, afficher une section disponible (par exemple "start-screen")
         showContent("start-screen");
     }
+
     // Charger le pseudo depuis localStorage
     const savedPseudo = localStorage.getItem("pseudo");
 
@@ -45,52 +47,7 @@ window.onload = function() {
             element.textContent = savedPseudo;
         });
     }
+
+    // Initialiser les stats quand le DOM est lancé complètement
+    initializeStats(); // Appeler la fonction depuis stats.js
 };
-
-document.addEventListener("DOMContentLoaded", () => {
-    const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
-    const HP = "Santé";
-
-    const hpInput = document.getElementById(HP);
-    const hpDisplay = document.getElementById(`${HP.toLowerCase()}Value`);
-    const initialHP = localStorage.getItem(HP);
-    hpInput.value = initialHP;
-    hpDisplay.textContent = initialHP;
-
-
-    // Mettre à jour la Santé basée sur la Force
-    function updateHP(forceValue) {
-        const newHP = 10 + (forceValue * 2); // HP de base = 10 et 2 HP additionels par point de Force
-        hpInput.value = newHP;
-        hpDisplay.textContent = newHP;
-        localStorage.setItem(HP, newHP);
-    }
-
-    // Initialiser la Santé à base de la force initiale
-    const initialForce = parseInt(document.getElementById("Force").value, 0);
-    // Initialiser l'HP
-    updateHP(initialForce);
-    // Initialiser les stats
-    stats.forEach(stat => {
-        const input = document.getElementById(stat);
-        const display = document.getElementById(`${stat.toLowerCase()}Value`);
-
-        // Récupérer et appliquer la valeur stockée ou définir la valeur par défaut
-        const storedValue = localStorage.getItem(stat) || 0;
-        input.value = storedValue;
-        display.textContent = storedValue;
-
-        // Ajouter un écouteur d'événements pour mettre à jour l'affichage et sessionStorage
-        input.addEventListener("input", () => {
-            const value = parseInt(input.value, 0);
-            display.textContent = value;
-            localStorage.setItem(stat, value);
-
-            // Si Force change, mettre à jour Santé
-            if (stat === "Force") {
-                updateHP(value);
-            }
-        });
-    });
-
-});

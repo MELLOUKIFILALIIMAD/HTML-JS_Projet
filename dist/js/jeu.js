@@ -17,6 +17,14 @@ function showContent(sectionId) {
     }
 }
 
+function alertejeu(event) {
+    event.preventDefault();
+    const Commencer = document.getElementById("Commencer");
+    if (Commencer) {
+        alert("Utilisez les flèches pour bouger votre personnage, Evitez les lasers!");
+    }
+}
+
 function verifierReponse(event) {
     event.preventDefault(); // Empêche la soumission par défaut du formulaire
     const userAnswer = document.getElementById("reponse").value.trim().toLowerCase();
@@ -24,7 +32,7 @@ function verifierReponse(event) {
 
     if (userAnswer === correctAnswer) {
         alert("Bravo ! Bonne réponse.");
-        showContent("jeu2"); // Change de section
+        showContent("accesjeu"); // Change de section
     } else {
         alert("Mauvaise réponse. Essayez encore !");
         document.getElementById("indice").style.display = "block"; // Affiche l'indice
@@ -58,4 +66,7 @@ window.onload = function() {
 
     const form = document.getElementById("RéponseForm");
     form.addEventListener("submit", verifierReponse);
+
+    const commencer = document.getElementById("Commencer");
+    commencer.addEventListener("click", alertejeu);
 };
