@@ -12,7 +12,7 @@ Au centre, le Sentier Lumineux semble baigné d’une lumière douce et apaisant
 
 Défi : Après quelques minutes de marche, tu aperçois un groupe de bandits qui bloquent ton passage. Le chef des bandits s’approche, te dévisageant avec un sourire malveillant.
 
-Option 1 : "Résoudre leur énigme"
+Option : "Résoudre leur énigme"
 
 Le chef des bandits te propose un défi :
 
@@ -29,12 +29,19 @@ Si tu réponds correctement à l’énigme, les bandits, impressionnés par ta s
 
 Défi : En suivant cette route, tu tombes sur une ancienne stèle couverte de runes. À ses pieds, des pièges dissimulés semblent attendre un faux pas pour se déclencher.
 
-Option 2 : "Survivre"
+Option : "Survivre"
 Si tu n’arrives pas à lire les runes, tu peux essayer de suivre ton instinct pour trouver un passage sûr, mais le risque de déclencher un piège est élevé.
 
 Piege:
-Combat avec le Guardien où tu devrais bouger en utilisant des touches, sinon tu perds de la vie et arrivée à un moment tu perds.
+Combat avec le Guardien où tu devrais bouger en utilisant des touches, sinon tu perds de la vie et arrivée à un moment tu perds. En survivant face aux attaques du Gardien, vous gagnez et remportez la partie..
 
 Conséquence :
 
-En suivant les instructions des runes, tu évites les pièges et accèdes à une partie sûre du chemin, où une petite fontaine cachée te permet de récupérer de l'énergie. En revanche, si tu choisis ton instinct et déclenches un piège, tu perds potentiellement de la vie, si tu reussi à esquiver les pieges tu réussi la missionn, ainsi le monde retrouvera la paix.
+En suivant les instructions des runes, tu évites les pièges et accèdes à une partie sûre du chemin, où une petite fontaine cachée te permet de récupérer de l'énergie. En revanche, si tu choisis ton instinct et déclenches un piège, tu perds potentiellement de la vie, si tu reussi à esquiver les pieges tu réussi la mission, ainsi le monde retrouvera la paix.
+
+
+Mécanique du jeu et utilisation des formulaires stockages de l'état du jeu:
+
+J'utiliserai des localStorage s'il y en a besoin pour par exemple afficher le pseudo dans une autre page que celle où la fonction javascript est utilisée, je l'utiliserai aussi pour des retour page précédentes, et ne pas afficher la page d'accueil mais la dernière page ouverte (section pas page), un autre exemple, l'utilisation de localStorage pour stocker les stats que l'utilisateur choisira et cela enverra les stats vers le jeu, ainsi le personnage du jeu aura donc les statistiques attribuées.
+
+J'essaierai notamment de faire un leaderboard si ce n'est pas compliqué.

@@ -25,6 +25,14 @@ function alertejeu(event) {
     }
 }
 
+function alertejeu1(event) {
+    event.preventDefault();
+    const Jeu1 = document.getElementById("jeu1alerte");
+    if (Jeu1) {
+        alert("Quel dommage! Vous devez maintenant finir le jeu si vous ne voulez pas perdre des points de vie! Et vous ne pouvez pas revenir en arrière !");
+    }
+}
+
 function verifierReponse(event) {
     event.preventDefault(); // Empêche la soumission par défaut du formulaire
     const userAnswer = document.getElementById("reponse").value.trim().toLowerCase();
@@ -69,4 +77,7 @@ window.onload = function() {
 
     const commencer = document.getElementById("Commencer");
     commencer.addEventListener("click", alertejeu);
+
+    const jeu1 = document.getElementById("jeu1alerte");
+    jeu1.addEventListener("click", alertejeu1);
 };

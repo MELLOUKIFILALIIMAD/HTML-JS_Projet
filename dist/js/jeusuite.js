@@ -1,7 +1,7 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-// Player stats (can be customized based on "Force", "Agility", "Intelligence")
+// Stats du joueur (peut être personnalisé en fonction de la « Force », de l'« Agilité », de l'« Intelligence »)
 import { getPlayerStats } from "./stats.js";
 
 // Récupérer les statistiques du joueur depuis stats.js
@@ -10,20 +10,20 @@ if (isNaN(playerStatsFromLocalStorage.force)) playerStatsFromLocalStorage.force 
 if (isNaN(playerStatsFromLocalStorage.agility)) playerStatsFromLocalStorage.agility = 0;
 if (isNaN(playerStatsFromLocalStorage.intelligence)) playerStatsFromLocalStorage.intelligence = 0;
 
-// Player stats (personnalisées par les valeurs des stats)
+// Stats du joueur (personnalisées par les valeurs des stats)
 let playerStats = {
     hp: 10 + (playerStatsFromLocalStorage.force * 2), // HP basé sur la Force
     speed: 4 + (playerStatsFromLocalStorage.agility * 0.5), // Vitesse de base augmentée par Agilité
-    laserCooldown: 1000 + (playerStatsFromLocalStorage.intelligence * 250) // Cooldown des lasers réduit par Intelligence
+    laserCooldown: 200 + (playerStatsFromLocalStorage.intelligence * 250) // Cooldown des lasers réduit par Intelligence
 };
 
-// Game variables
+// Variables du jeu
 let lasers = [];
 let startTime = Date.now();
 let level = 1;
 let gameRunning = true;
 
-// Player setup
+// Setup du joueur
 const player = {
     x: canvas.width / 2,
     y: canvas.height / 2,
@@ -36,7 +36,7 @@ const player = {
     moveRight: false
 };
 
-// Laser setup
+// Setup des lasers
 class Laser {
     constructor(x, y, width, height, speed, color, direction, damage) {
         this.x = x;
@@ -72,7 +72,7 @@ class Laser {
     }
 }
 
-// Game controls
+// Controles du jeu
 document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp") player.moveUp = true;
     if (e.key === "ArrowDown") player.moveDown = true;
@@ -87,7 +87,7 @@ document.addEventListener("keyup", (e) => {
     if (e.key === "ArrowRight") player.moveRight = false;
 });
 
-// Spawn lasers
+// Faire apparaître des lasers
 function spawnLaser() {
     const directions = ["up", "down", "left", "right"];
     const direction = directions[Math.floor(Math.random() * directions.length)];
@@ -95,102 +95,121 @@ function spawnLaser() {
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 10, 40, 4 + level, level === 1 ? "green" : "red", "up", level === 1 ? 3 : 5);
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 8 + level, level === 1 ? "green" : "red", "up", level === 1 ? 3 : 5);
         break;
     case "down":
-        laser = new Laser(Math.random() * canvas.width, -40, 10, 40, 4 + level, level === 1 ? "green" : "red", "down", level === 1 ? 3 : 5);
+        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 8 + level, level === 1 ? "green" : "red", "down", level === 1 ? 3 : 5);
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 40, 10, 4 + level, level === 1 ? "green" : "red", "left", level === 1 ? 3 : 5);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 8 + level, level === 1 ? "green" : "red", "left", level === 1 ? 3 : 5);
         break;
     case "right":
-        laser = new Laser(-40, Math.random() * canvas.height, 40, 10, 4 + level, level === 1 ? "green" : "red", "right", level === 1 ? 3 : 5);
+        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 8 + level, level === 1 ? "green" : "red", "right", level === 1 ? 3 : 5);
         break;
     }
 
     lasers.push(laser);
 }
 
-// Update game logic
+
+function jeufin() {
+    const fin = document.getElementById("Fin");
+    if (fin) {
+        alert("Passer à la fin..");
+    }
+}
+
+// Mettre à jour la logique du jeu
 function update() {
-    // Player movement
+    // Mouvement du Joueur
     if (player.moveUp) player.y -= playerStats.speed;
     if (player.moveDown) player.y += playerStats.speed;
     if (player.moveLeft) player.x -= playerStats.speed;
     if (player.moveRight) player.x += playerStats.speed;
 
-    // Keep player within bounds
+    // Maintenir le joueur dans les limites
     player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
     player.y = Math.max(0, Math.min(canvas.height - player.height, player.y));
 
-    // Laser movement and collision detection
+    // Détection de mouvement et de collision par laser
     lasers.forEach((laser, index) => {
         laser.move();
 
-        // Check if laser hits player
+        // Vérifiez si le laser touche le joueur
         if (laser.x < player.x + player.width &&
             laser.x + laser.width > player.x &&
             laser.y < player.y + player.height &&
             laser.y + laser.height > player.y) {
             playerStats.hp -= laser.damage;
-            lasers.splice(index, 1); // Remove laser after collision
+            lasers.splice(index, 1); // Retirer le laser après une collision
         }
 
-        // Remove lasers that move off-screen
+        // Supprimer les lasers qui se déplacent hors de l'écran
         if (laser.x < -50 || laser.x > canvas.width + 50 || laser.y < -50 || laser.y > canvas.height + 50) {
             lasers.splice(index, 1);
         }
     });
 
-    // Update level based on time
+    // Ameliorer le niveau avec le temps
     const elapsedTime = (Date.now() - startTime) / 1000;
     if (elapsedTime > 40) level = 2;
-    if (elapsedTime > 60) gameRunning = false;
+    if (elapsedTime > 60) {
+        gameRunning = false;
+        alert("Vous avez gagné");
+        jeufin(); 
+    }
 }
 
-// Draw everything
+// Dessiner tout
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Draw player
+    // Dessiner le joueur
     ctx.fillStyle = player.color;
     ctx.fillRect(player.x, player.y, player.width, player.height);
 
-    // Draw lasers
+    // Dessiner les laser
     lasers.forEach((laser) => laser.draw());
 
-    // Draw HP
+    // Dessiner HP
     ctx.fillStyle = "white";
     ctx.font = "20px Arial";
     ctx.fillText(`HP: ${playerStats.hp}`, 10, 20);
 
-    // End game if HP <= 0
+    // Arreter le jeu si hp <= 0
     if (playerStats.hp <= 0) {
         gameRunning = false;
-        ctx.fillText("Game Over!", canvas.width / 2 - 50, canvas.height / 2);
-        document.getElementById("recommencer").style.display = "block";
-        recommencerButton.addEventListener("click", () => {
-            recommencerButton.style.display = "none"; // Hide the button once clicked
-            gameLoop();
+        ctx.fillText("Game Over!", canvas.width / 2 - 50, canvas.height / 2);    
+    };
+}
+
+function recommencer() {
+    const recommencerjeu = document.getElementById("recommencer");
+    if (playerStats.hp <= 0) {
+        document.getElementById("recommencer").style.display = "block"
+        recommencerjeu.addEventListener("click", () => {
+            gameRunning = true;
+            recommencerjeu.style.display = "none"; // Cacher le bouton dès qu'il est clické
         });
     }
 }
 
-// Main game loop
+// Boucle de jeu principale
 function gameLoop() {
     if (!gameRunning) return;
     
     update();
     draw();
-    
+    recommencer();
+
     requestAnimationFrame(gameLoop);
 }
 
 
-// Start spawning lasers
+// Commencer à générer des lasers
 setInterval(() => {
     if (gameRunning) spawnLaser();
 }, playerStats.laserCooldown);
 
-// Start game
+// Commencer le jeu
 gameLoop();

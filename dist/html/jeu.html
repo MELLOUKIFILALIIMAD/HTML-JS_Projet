@@ -76,13 +76,12 @@
     </div>
 
     <div id="porte" class="section">
-        <img onclick="showContent('jeu1')" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
+        <img id="jeu1alerte" onclick="showContent('jeu1')" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
         <img onclick="showContent('accesjeu')" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
         <button class="retour" onclick="showContent('donjon')">Retour</button>
     </div>
     
     <div id="jeu1" class="section">
-        <button onclick="showContent('porte')">Retour</button>
         <form id="RéponseForm">
             <label>
                 <em>
@@ -121,7 +120,8 @@
     <div id="jeu" class="section">
         <canvas id="gameCanvas" width="800" height="600"></canvas>
         <button id="recommencer"> Recommencer </button>
-        <button onclick="showContent('porte')">Retour</button>
+        <button id="Fin">Continuer</button>
+        <button onclick="showContent('accesjeu')">Retour</button>
     </div>
 </body>
 </html>
