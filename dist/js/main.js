@@ -1,5 +1,5 @@
 // Fonction pour montrer la content-section sélectionnée et cacher le reste
-/*function showContent(sectionId) {
+function showContent(sectionId) {
     // Cacher toutes les content-sections
     const sections = document.querySelectorAll(".content-section");
     sections.forEach(section => section.style.display = "none");
@@ -109,4 +109,3 @@ window.onload = function() {
         showContent("Accueil"); // Maintenir la page d'Accueil en cas de soucis
     });
 };
-*/
