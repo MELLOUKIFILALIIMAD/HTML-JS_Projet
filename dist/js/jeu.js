@@ -1,4 +1,4 @@
-function showContent(sectionId) {
+/*function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".section");
     sections.forEach(section => (section.style.display = "none"));
@@ -104,4 +104,4 @@ window.onload = function() {
 
     const jeu1 = document.getElementById("jeu1alerte");
     jeu1.addEventListener("click", alertejeu1);
-};
+};*/
