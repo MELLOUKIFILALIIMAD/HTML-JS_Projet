@@ -17,6 +17,30 @@ function showContent(sectionId) {
     }
 }
 
+// Appeler les ids pour attribuer aux boutons le lien
+const buttons = {
+    Debut: document.getElementById("Debut"),
+    Portes: document.getElementById("Portes"),
+    jeu1alerte: document.getElementById("jeu1alerte"),
+    Jeu2: document.getElementById("Jeu2"),
+    Begin: document.getElementById("Begin"),
+    Retour1: document.getElementById("Retour1"),
+    Retour2: document.getElementById("Retour2"),
+    Retour3: document.getElementById("Retour3"),
+    Retour4: document.getElementById("Retour4"),
+};
+
+// Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
+buttons.Debut.addEventListener("click", () => showContent("donjon"));
+buttons.Portes.addEventListener("click", () => showContent("porte"));
+buttons.jeu1alerte.addEventListener("click", () => showContent("jeu1"));
+buttons.Jeu2.addEventListener("click", () => showContent("accesjeu"));
+buttons.Begin.addEventListener("click", () => showContent("jeu"));
+buttons.Retour1.addEventListener("click", () => showContent("prologue"));
+buttons.Retour2.addEventListener("click", () => showContent("donjon"));
+buttons.Retour3.addEventListener("click", () => showContent("porte"));
+buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
+
 function alertejeu(event) {
     event.preventDefault();
     const Commencer = document.getElementById("Commencer");

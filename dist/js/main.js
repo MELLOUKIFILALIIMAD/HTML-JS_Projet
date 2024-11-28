@@ -11,6 +11,21 @@ function showContent(sectionId) {
     localStorage.setItem("currentSection", sectionId);
 }
 
+
+// Boutons de navigation
+const buttons = {
+    Accueil: document.getElementById("S1"),
+    Histoire: document.getElementById("S2"),
+    Aide: document.getElementById("S3"),
+    Jeu: document.getElementById("S4"),
+};
+
+// Ajouter un eventlistener à chaque bouton
+buttons.Accueil.addEventListener("click", () => showContent("Accueil"));
+buttons.Histoire.addEventListener("click", () => showContent("Histoire"));
+buttons.Aide.addEventListener("click", () => showContent("Aide"));
+buttons.Jeu.addEventListener("click", () => showContent("Jeu"));
+
 // Fonction pour appliquer le pseudo dans l'histoire
 
 // Fonction pour désactiver les boutons de changement de section

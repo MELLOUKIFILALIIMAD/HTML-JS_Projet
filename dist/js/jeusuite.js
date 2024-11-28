@@ -14,7 +14,7 @@ if (isNaN(playerStatsFromLocalStorage.intelligence)) playerStatsFromLocalStorage
 let playerStats = {
     hp: 10 + (playerStatsFromLocalStorage.force * 2), // HP basé sur la Force
     speed: 4 + (playerStatsFromLocalStorage.agility * 0.5), // Vitesse de base augmentée par Agilité
-    laserCooldown: 200 + (playerStatsFromLocalStorage.intelligence * 250) // Cooldown des lasers réduit par Intelligence
+    laserCooldown: 80 + (playerStatsFromLocalStorage.intelligence * 50) // Cooldown des lasers réduit par Intelligence
 };
 
 // Variables du jeu
@@ -95,16 +95,16 @@ function spawnLaser() {
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 8 + level, level === 1 ? "green" : "red", "up", level === 1 ? 3 : 5);
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 3 : 5);
         break;
     case "down":
-        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 8 + level, level === 1 ? "green" : "red", "down", level === 1 ? 3 : 5);
+        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 3 : 5);
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 8 + level, level === 1 ? "green" : "red", "left", level === 1 ? 3 : 5);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 3 : 5);
         break;
     case "right":
-        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 8 + level, level === 1 ? "green" : "red", "right", level === 1 ? 3 : 5);
+        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 3 : 5);
         break;
     }
 
@@ -185,11 +185,30 @@ function draw() {
 
 function recommencer() {
     const recommencerjeu = document.getElementById("recommencer");
+    recommencerjeu.style.display = "none"; // Assurez que le bouton est initialement masqué
+
+    
+
     if (playerStats.hp <= 0) {
-        document.getElementById("recommencer").style.display = "block"
+        recommencerjeu.style.display = "block"; // Afficher le bouton lorsque le jeu est terminé
+
         recommencerjeu.addEventListener("click", () => {
-            gameRunning = true;
-            recommencerjeu.style.display = "none"; // Cacher le bouton dès qu'il est clické
+            recommencerjeu.style.display = "none"; // Masquer le bouton après le clic
+                
+            // Réinitialiser les variables du jeu
+            playerStats = {
+                hp: 10 + (playerStatsFromLocalStorage.force * 2), // Réinitialiser les HP en fonction des statistiques
+                speed: 4 + (playerStatsFromLocalStorage.agility * 0.5),
+                laserCooldown: 80 + (playerStatsFromLocalStorage.intelligence * 50)
+            };
+            player.x = canvas.width / 2; // Réinitialiser la position du joueur
+            player.y = canvas.height / 2;
+            lasers = [];
+            level = 1; // Niveau de réinitialisation
+            startTime = Date.now(); // Réinitialiser l'heure de début
+            gameRunning = true; // Redémarrer le jeu
+
+            gameLoop(); // Redémarrer la boucle de jeu
         });
     }
 }
@@ -206,7 +225,11 @@ function gameLoop() {
 }
 
 
+// S'assurer que le bouton est bien masqué
+document.getElementById("recommencer").style.display = "none";
+
 // Commencer à générer des lasers
+clearInterval(setInterval); // Clear the old interval
 setInterval(() => {
     if (gameRunning) spawnLaser();
 }, playerStats.laserCooldown);

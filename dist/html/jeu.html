@@ -41,9 +41,10 @@
             <p>
                 Vous trouverez 2 portes après l'entrée du Donjon, une d'entre elle vous obligera à répondre à l'énigme, l'autre vous permettra d'y entrer directement pour conquérir le Donjon.
             </p>
-        <button onclick="showContent('donjon')">Continuer</button>
-        </section>
-    </div>
+        <button id="Debut">Continuer</button>
+    </section>
+    <a href="./choix.html">Page des choix</a>
+</div>
 
     <div id="donjon" class="section">
         <section id="Donjon">
@@ -70,15 +71,15 @@
             <br>
                 ⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠⚠
             </p>
-            <button onclick="showContent('prologue')">Retour</button>
-            <button onclick="showContent('porte')">Continuer</button>
+            <button id="Retour1">Retour</button>
+            <button id="Portes">Continuer</button>
         </section>
     </div>
 
     <div id="porte" class="section">
-        <img id="jeu1alerte" onclick="showContent('jeu1')" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
-        <img onclick="showContent('accesjeu')" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
-        <button class="retour" onclick="showContent('donjon')">Retour</button>
+        <img id="jeu1alerte" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
+        <img id="Jeu2" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
+        <button id="Retour2" class="retour">Retour</button>
     </div>
     
     <div id="jeu1" class="section">
@@ -111,9 +112,9 @@
 
     <div id="accesjeu" class="section">
         <form id="Commencer">
-            <button type="button" onclick="showContent('jeu')">Commencer</button>
+            <button id="Begin">Commencer</button>
         </form>
-        <button onclick="showContent('porte')">Retour</button>
+        <button id="Retour3">Retour</button>
 
     </div>
 
@@ -121,7 +122,7 @@
         <canvas id="gameCanvas" width="800" height="600"></canvas>
         <button id="recommencer"> Recommencer </button>
         <button id="Fin">Continuer</button>
-        <button onclick="showContent('accesjeu')">Retour</button>
+        <button id="Retour4">Retour</button>
     </div>
 </body>
 </html>

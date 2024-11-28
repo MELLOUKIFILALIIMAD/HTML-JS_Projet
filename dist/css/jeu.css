@@ -126,6 +126,18 @@ canvas {
     background: #000;
 }
 
-#recommencer {
-    display: none;
+a {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: rgb(194, 89, 89);
+    opacity: 60%;
 }

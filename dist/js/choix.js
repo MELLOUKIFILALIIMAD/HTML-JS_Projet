@@ -15,10 +15,20 @@ function showContent(sectionId) {
 
         // Sauvegarder la section actuelle dans sessionStorage
         sessionStorage.setItem("currentSection", sectionId);
-    } else {
-        console.error(`La section avec l'ID "${sectionId}" n'existe pas sur cette page.`);
     }
 }
+
+// Appeler les ids pour attribuer aux boutons le lien
+const buttons = {
+    Start: document.getElementById("Start"),
+    Game: document.getElementById("Game"),
+    Retour: document.getElementById("Retour"),
+};
+
+// Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
+buttons.Start.addEventListener("click", () => showContent("game"));
+buttons.Game.addEventListener("click", () => showContent("next"));
+buttons.Retour.addEventListener("click", () => showContent("game"));
 
 // Ajouter la fonction au scope global si nécessaire
 window.showContent = showContent;
