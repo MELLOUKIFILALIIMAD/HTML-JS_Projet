@@ -17,6 +17,7 @@ function showContent(sectionId) {
     }
 }
 
+
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
     Debut: document.getElementById("Debut"),
@@ -41,6 +42,14 @@ buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
 
+export function recommencer(event){
+    event.preventDefault();
+    const recommencerjeu = document.getElementById("recommencer");
+    if (recommencerjeu) {
+        alert("Vous êtes mort, vous devez maintenant recommencer depuis le debut. Veuillez choisir vos stats.");
+    }
+}
+// Alerte message pour afficher quels touches utiliser pour jouer
 function alertejeu(event) {
     event.preventDefault();
     const Commencer = document.getElementById("Commencer");
@@ -49,6 +58,7 @@ function alertejeu(event) {
     }
 }
 
+// Alerte message pour afficher que l'utilisateur a choisi la porte piege
 function alertejeu1(event) {
     event.preventDefault();
     const Jeu1 = document.getElementById("jeu1alerte");
@@ -57,6 +67,7 @@ function alertejeu1(event) {
     }
 }
 
+// fonction pour pouvoir entrer la bonne réponse, si cela est vrai passe au jeu sinon affiche l'indice et message d'alerte
 function verifierReponse(event) {
     event.preventDefault(); // Empêche la soumission par défaut du formulaire
     const userAnswer = document.getElementById("reponse").value.trim().toLowerCase();
@@ -104,4 +115,7 @@ window.onload = function() {
 
     const jeu1 = document.getElementById("jeu1alerte");
     jeu1.addEventListener("click", alertejeu1);
+
+    const recommencerlejeu = document.getElementById("recommencer");
+    recommencerlejeu.addEventListener("click", recommencer);
 };

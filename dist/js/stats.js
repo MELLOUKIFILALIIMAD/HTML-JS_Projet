@@ -24,7 +24,7 @@ export function initializeStats() {
         hpDisplay.textContent = initialHP;
     }
 
-    const initialForce = parseInt(document.getElementById("Force")?.value || 0, 10);
+    const initialForce = parseInt(document.getElementById("Force")?.value || 0, 5);
     updateHP(initialForce);
 
     stats.forEach(stat => {
@@ -37,7 +37,7 @@ export function initializeStats() {
             display.textContent = storedValue;
 
             input.addEventListener("input", () => {
-                const value = parseInt(input.value || 0, 10);
+                const value = parseInt(input.value || 0, 6);
                 display.textContent = value;
                 localStorage.setItem(stat, value);
 
@@ -53,9 +53,9 @@ export function initializeStats() {
 // Exporter une fonction pour obtenir les statistiques actuelles du joueur sous forme d'objet
 export function getPlayerStats() {
     return {
-        hp: parseInt(localStorage.getItem(HP) || 20, 10),
-        force: parseInt(localStorage.getItem("Force") || 0, 5),
-        intelligence: parseInt(localStorage.getItem("Intelligence") || 0, 5),
-        agility: parseInt(localStorage.getItem("Agilité") || 0, 5)
+        hp: parseInt(localStorage.getItem(HP) || 10, 20),
+        force: parseInt(localStorage.getItem("Force") || 0, 6),
+        intelligence: parseInt(localStorage.getItem("Intelligence") || 0, 6),
+        agility: parseInt(localStorage.getItem("Agilité") || 0, 6)
     };
 }

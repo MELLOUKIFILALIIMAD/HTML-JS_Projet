@@ -1,4 +1,5 @@
 import { initializeStats } from './stats.js'; // Importer la fonction
+import { recommencer } from './jeu.js';
 
 // Fonction pour afficher la section sélectionnée et cacher le reste
 function showContent(sectionId) {
@@ -17,6 +18,10 @@ function showContent(sectionId) {
         sessionStorage.setItem("currentSection", sectionId);
     }
 }
+
+recommencer.addEventListener("click", () => {
+    showContent("next");
+})
 
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
