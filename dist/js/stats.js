@@ -1,6 +1,7 @@
 export const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
 export const HP = "Santé";
 
+
 // Exporter la fonction necessaire pour mettre a jour le HP
 export function updateHP(forceValue) {
     const newHP = 10 + (forceValue * 2); // HP de base = 10 et 2 HP additionels par point de Force
@@ -32,7 +33,7 @@ export function initializeStats() {
         const display = document.getElementById(`${stat.toLowerCase()}Value`);
 
         if (input && display) {
-            const storedValue = localStorage.getItem(stat) || 0;
+            const storedValue = sessionStorage.getItem(stat) || 0;
             input.value = storedValue;
             display.textContent = storedValue;
 

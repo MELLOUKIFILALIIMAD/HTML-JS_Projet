@@ -42,8 +42,7 @@ buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
 
-export function recommencer(event){
-    event.preventDefault();
+function recommencer(){
     const recommencerjeu = document.getElementById("recommencer");
     if (recommencerjeu) {
         alert("Vous êtes mort, vous devez maintenant recommencer depuis le debut. Veuillez choisir vos stats.");

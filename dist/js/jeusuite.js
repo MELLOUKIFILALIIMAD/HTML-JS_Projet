@@ -180,7 +180,7 @@ function draw() {
     if (playerStats.hp <= 0) {
         gameRunning = false;
         ctx.fillText("Game Over!", canvas.width / 2 - 50, canvas.height / 2);
-        document.getElementById("recommencer").style.display = "block";
+        document.getElementById("recommencer").style.display = "";
     };
 }
 
@@ -199,7 +199,6 @@ function gameLoop() {
 // S'assurer que le bouton est bien masqué
 document.getElementById("recommencer").style.display = "none";
 
- // Supprimer l'ancien interval
 // Commencer à générer des lasers
 setInterval(() => {
     if (gameRunning) spawnLaser();

@@ -1,5 +1,4 @@
 import { initializeStats } from './stats.js'; // Importer la fonction
-import { recommencer } from './jeu.js';
 
 // Fonction pour afficher la section sélectionnée et cacher le reste
 function showContent(sectionId) {
@@ -15,13 +14,9 @@ function showContent(sectionId) {
         selectedSection.style.display = "block";
 
         // Sauvegarder la section actuelle dans sessionStorage
-        sessionStorage.setItem("currentSection", sectionId);
+        localStorage.setItem("currentSection", sectionId);
     }
 }
-
-recommencer.addEventListener("click", () => {
-    showContent("next");
-})
 
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
@@ -40,7 +35,7 @@ window.showContent = showContent;
 
 window.onload = function () {
     // Charger la dernière section visitée depuis sessionStorage
-    const savedSection = sessionStorage.getItem("currentSection");
+    const savedSection = localStorage.getItem("currentSection");
 
     // Vérifier si la section existe sur cette page
     const sectionExists = savedSection && document.getElementById(savedSection);
@@ -62,6 +57,7 @@ window.onload = function () {
             element.textContent = savedPseudo;
         });
     }
+
 
     // Initialiser les stats quand le DOM est lancé complètement
     initializeStats(); // Appeler la fonction depuis stats.js
