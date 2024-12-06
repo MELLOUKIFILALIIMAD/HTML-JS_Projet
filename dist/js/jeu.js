@@ -17,6 +17,15 @@ function showContent(sectionId) {
     }
 }
 
+function recommencer(){
+    const recommencerjeu = document.getElementById("recommencer");
+    if (recommencerjeu) {
+        alert("Vous êtes mort, vous devez maintenant recommencer depuis le debut. Veuillez choisir vos stats.");
+        alert("Veuillez choisir different statistiques");
+        return recommencerjeu;
+    }
+    return null;
+}
 
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
@@ -42,18 +51,15 @@ buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
 
-function recommencer(){
-    const recommencerjeu = document.getElementById("recommencer");
-    if (recommencerjeu) {
-        alert("Vous êtes mort, vous devez maintenant recommencer depuis le debut. Veuillez choisir vos stats.");
-    }
-}
+
+
 // Alerte message pour afficher quels touches utiliser pour jouer
 function alertejeu(event) {
     event.preventDefault();
     const Commencer = document.getElementById("Commencer");
     if (Commencer) {
         alert("Utilisez les flèches pour bouger votre personnage, Evitez les lasers!");
+        alert("Survivez 60 secondes pour réussir.");
     }
 }
 

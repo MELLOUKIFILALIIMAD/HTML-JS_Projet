@@ -18,6 +18,7 @@ function showContent(sectionId) {
     }
 }
 
+
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
     Start: document.getElementById("Start"),
@@ -57,7 +58,6 @@ window.onload = function () {
             element.textContent = savedPseudo;
         });
     }
-
 
     // Initialiser les stats quand le DOM est lancé complètement
     initializeStats(); // Appeler la fonction depuis stats.js

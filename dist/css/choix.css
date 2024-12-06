@@ -165,3 +165,7 @@ form {
     border-radius: 5px;
     cursor: pointer;
 }
+
+#hiddennotice {
+    display: none;
+}

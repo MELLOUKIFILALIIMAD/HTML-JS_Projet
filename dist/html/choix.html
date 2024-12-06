@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Quête du Magicien</title>
     <link rel="stylesheet" href="../css/choix.css">
-    <script type="module" src="../js/choix.js" defer></script>
-    <script type="module" src="../js/stats.js" defer></script>
+    <script type="module" src="../js/choix.js"></script>
+    <script type="module" src="../js/stats.js"></script>
 </head>
 <body>       
         <!-- Écran de lancement -->
@@ -50,8 +50,12 @@
                     <input type="range" min="0" max="5" id="Agilité" name="Agilité">
                     <span class="stat-value" id="agilitéValue"></span>
                 </div>
-
-                <a href="./jeu.html" class="btn">Continuer</a>
+                
+                <div id="pointsTracker">
+                    Points restants : <span id="pointsLeft">5</span>
+                </div>
+                
+                <a id="Continuer" href="./jeu.html" class="btn">Continuer</a>
             </form>
 
             <button id="Retour">Retour</button>
