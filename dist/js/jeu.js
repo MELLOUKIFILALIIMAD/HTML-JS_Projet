@@ -87,6 +87,13 @@ function verifierReponse(event) {
     }
 }
 
+function pagechoix() {
+    const choix = document.getElementById("pagechoix");
+    if (choix) {
+        sessionStorage.clear();
+    }
+}
+
 window.showContent = showContent;
 
 window.onload = function() {
@@ -111,6 +118,9 @@ window.onload = function() {
             element.textContent = savedPseudo;
         });
     }
+
+    const choix = document.getElementById("pagechoix");
+    choix.addEventListener("click", pagechoix);
 
     const form = document.getElementById("RéponseForm");
     form.addEventListener("submit", verifierReponse);

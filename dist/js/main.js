@@ -7,7 +7,7 @@ function showContent(sectionId) {
     // Montrer la content-section sélectionnée
     document.getElementById(sectionId).style.display = "block";
 
-    // Sauvegarder la section actuelle dans sessionStorage
+    // Sauvegarder la section actuelle dans localStorage
     localStorage.setItem("currentSection", sectionId);
 }
 
@@ -49,7 +49,7 @@ function applyPseudo() {
     document.querySelectorAll(".pseudo").forEach(element => {
         element.textContent = pseudo;
     });
-    localStorage.setItem("pseudo", pseudo); // Save the pseudo to sessionStorage
+    localStorage.setItem("pseudo", pseudo); // Save the pseudo to localStorage
 
     // Activer les boutons de changement de section une fois le pseudo défini
     enableSectionButtons();
@@ -60,7 +60,7 @@ function removePseudo() {
         element.textContent = ""; // Effacer le pseudo affiché
     });
     document.getElementById("pseudoInput").value = ""; // Effacer le champs d'input
-    localStorage.removeItem("pseudo"); // Remove pseudo from localStorage
+    localStorage.clear(); // Réinitialiser le localStorage quand le bouton est clické
 
     // Désactiver les boutons de changement de section
     disableSectionButtons();
@@ -70,7 +70,7 @@ function removePseudo() {
 window.showContent = showContent;
 
 window.onload = function() {
-    // Récupérer l'identifiant de la section sauvegardée dans sessionStorage
+    // Récupérer l'identifiant de la section sauvegardée dans localStorage
     const savedSection = localStorage.getItem("currentSection");
 
     // Si une section est sauvegardée, l'afficher; sinon, afficher la section 'Accueil' par défaut

@@ -120,6 +120,8 @@ footer a {
 }
 
 a {
+    display: block;
+    text-align: center;
     text-decoration: none;
     background: rgb(2,0,36);
     background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);
@@ -129,4 +131,22 @@ a {
     border-radius: 8px;
     padding: 8px 10px;
     transition: background-color 0.3s, color 0.3s;
+}
+
+a:hover {
+    background: linear-gradient(90deg,rgba(0,212,255,1) 0%, rgba(9,9,121,1) 35%, rgba(2,0,36,1) 100%);
+}
+
+.commencerjeu {
+    display: block;
+    justify-content: center;
+    align-items: center;
+}
+
+.sectionjeu {
+    border: none;
+    margin: 200px auto;
+    width: 800px;
+    height: 150px;
+
 }

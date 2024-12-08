@@ -13,7 +13,7 @@ function showContent(sectionId) {
         // Afficher la section demandée
         selectedSection.style.display = "block";
 
-        // Sauvegarder la section actuelle dans sessionStorage
+        // Sauvegarder la section actuelle dans localStorage
         localStorage.setItem("currentSection", sectionId);
     }
 }
@@ -35,7 +35,7 @@ buttons.Retour.addEventListener("click", () => showContent("game"));
 window.showContent = showContent;
 
 window.onload = function () {
-    // Charger la dernière section visitée depuis sessionStorage
+    // Charger la dernière section visitée depuis localStorage
     const savedSection = localStorage.getItem("currentSection");
 
     // Vérifier si la section existe sur cette page
