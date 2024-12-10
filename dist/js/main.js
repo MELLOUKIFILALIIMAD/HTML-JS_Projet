@@ -2,7 +2,7 @@
 function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");
-    sections.forEach(div => (div.style.display = "none"));
+    sections.forEach(section => (section.style.display = "none"));
 
     // Vérifier si la section demandée existe
     const selectedSection = document.getElementById(sectionId);
@@ -15,7 +15,6 @@ function showContent(sectionId) {
         localStorage.setItem("currentSection", sectionId);
     }
 }
-
 
 // Boutons de navigation
 const buttons = {
@@ -30,8 +29,6 @@ buttons.Accueil.addEventListener("click", () => showContent("Accueil"));
 buttons.Histoire.addEventListener("click", () => showContent("Histoire"));
 buttons.Aide.addEventListener("click", () => showContent("Aide"));
 buttons.Jeu.addEventListener("click", () => showContent("Jeu"));
-
-// Fonction pour appliquer le pseudo dans l'histoire
 
 // Fonction pour désactiver les boutons de changement de section
 function disableSectionButtons() {

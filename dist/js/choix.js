@@ -14,7 +14,7 @@ function showContent(sectionId) {
         selectedSection.style.display = "block";
 
         // Sauvegarder la section actuelle dans localStorage
-        localStorage.setItem("currentSection", sectionId);
+        localStorage.setItem("currentSection1", sectionId);
     }
 }
 
@@ -36,7 +36,7 @@ window.showContent = showContent;
 
 window.onload = function () {
     // Charger la dernière section visitée depuis localStorage
-    const savedSection = localStorage.getItem("currentSection");
+    const savedSection = localStorage.getItem("currentSection1");
 
     // Vérifier si la section existe sur cette page
     const sectionExists = savedSection && document.getElementById(savedSection);

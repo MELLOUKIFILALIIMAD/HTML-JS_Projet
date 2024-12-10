@@ -11,7 +11,7 @@ function showContent(sectionId) {
         selectedSection.style.display = "block";
 
         // Sauvegarder la section actuelle dans sessionStorage
-        sessionStorage.setItem("currentSection", sectionId);
+        sessionStorage.setItem("currentSection2", sectionId);
     } else {
         console.error(`La section avec l'ID "${sectionId}" n'existe pas sur cette page.`);
     }
@@ -105,7 +105,7 @@ window.showContent = showContent;
 
 window.onload = function() {
     // Charger la dernière section visitée depuis sessionStorage
-    const savedSection = sessionStorage.getItem("currentSection");
+    const savedSection = sessionStorage.getItem("currentSection2");
 
     // Vérifier si la section existe sur cette page
     const sectionExists = savedSection && document.getElementById(savedSection);
