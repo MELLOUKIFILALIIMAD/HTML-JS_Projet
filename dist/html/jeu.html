@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Quête du Magicien</title>
     <link rel="stylesheet" href="../css/jeu.css">
+    <link rel="stylesheet" href="../css/fin.css">
     <script type="module" src="../js/jeu.js"></script>
     <script type="module" src="../js/jeusuite.js"></script>
+    <script type="module" src="../js/fin.js"></script>
 </head>
 <body>
     <header>
@@ -77,8 +79,8 @@
     </div>
 
     <div id="porte" class="section">
-        <img id="jeu1alerte" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
-        <img id="Jeu2" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
+        <img class="image" id="jeu1alerte" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
+        <img class="image" id="Jeu2" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
         <div class="centrer">
             <button id="Retour2" class="retour">Retour</button>
         </div>
@@ -126,5 +128,16 @@
         <button id="Fin">Continuer</button>
         <button id="Retour4">Retour</button>
     </div>
+    
+    <div id="finjeu" class="section">
+        <div id="lignes">
+            <header></header>
+        </div>
+            
+            <div id="shield">
+                <img src="../image/boucliersacré.png" alt="Bouclier">
+            </div>
+    </div>
+
 </body>
 </html>

@@ -38,6 +38,7 @@ const buttons = {
     Retour2: document.getElementById("Retour2"),
     Retour3: document.getElementById("Retour3"),
     Retour4: document.getElementById("Retour4"),
+    Fin: document.getElementById("Fin")
 };
 
 // Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
@@ -50,6 +51,7 @@ buttons.Retour1.addEventListener("click", () => showContent("prologue"));
 buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
+buttons.Fin.addEventListener("click", () => showContent("finjeu"));
 
 
 
@@ -93,6 +95,11 @@ function pagechoix() {
         sessionStorage.clear();
     }
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    sessionStorage.clear(); // vide les données stockées dans le sessionStorage
+});
 
 window.showContent = showContent;
 

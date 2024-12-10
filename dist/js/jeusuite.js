@@ -95,27 +95,26 @@ function spawnLaser() {
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 25 : 5); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 0 : 0); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
         break;
     case "down":
-        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 25 : 5);
+        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 0 : 0);
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 25 : 5);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 0 : 0);
         break;
     case "right":
-        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 25 : 5);
+        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 0 : 0);
         break;
     }
 
     lasers.push(laser);
 }
 
-
-function jeufin() {
+function findejeu() {
     const fin = document.getElementById("Fin");
     if (fin) {
-        alert("Passer à la fin..");
+        
     }
 }
 
@@ -154,9 +153,9 @@ function update() {
     const elapsedTime = (Date.now() - startTime) / 1000;
     if (elapsedTime > 40) level = 2;
     if (elapsedTime > 60) {
-        gameRunning = false;
         alert("Vous avez gagné");
-        jeufin(); 
+        alert("Passer à la fin..");
+        gameRunning = false;
     }
 }
 

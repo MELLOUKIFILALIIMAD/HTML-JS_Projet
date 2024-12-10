@@ -1,14 +1,19 @@
-// Fonction pour montrer la content-section sélectionnée et cacher le reste
+// Fonction pour afficher la section sélectionnée et cacher le reste
 function showContent(sectionId) {
-    // Cacher toutes les content-sections
+    // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");
-    sections.forEach(section => section.style.display = "none");
+    sections.forEach(div => (div.style.display = "none"));
 
-    // Montrer la content-section sélectionnée
-    document.getElementById(sectionId).style.display = "block";
+    // Vérifier si la section demandée existe
+    const selectedSection = document.getElementById(sectionId);
 
-    // Sauvegarder la section actuelle dans localStorage
-    localStorage.setItem("currentSection", sectionId);
+    if (selectedSection) {
+        // Afficher la section demandée
+        selectedSection.style.display = "block";
+
+        // Sauvegarder la section actuelle dans localStorage
+        localStorage.setItem("currentSection", sectionId);
+    }
 }
 
 
@@ -73,13 +78,16 @@ window.onload = function() {
     // Récupérer l'identifiant de la section sauvegardée dans localStorage
     const savedSection = localStorage.getItem("currentSection");
 
-    // Si une section est sauvegardée, l'afficher; sinon, afficher la section 'Accueil' par défaut
-    if (savedSection) {
+    // Vérifier si la section existe sur cette page
+    const sectionExists = savedSection && document.getElementById(savedSection);
+
+    if (sectionExists) {
+        // Afficher la section sauvegardée
         showContent(savedSection);
     } else {
+        // Par défaut, afficher une section disponible (par exemple "start-screen")
         showContent("Accueil");
     }
-
     // Récupérer le pseudo sauvegardé dans localStorage
     const savedPseudo = localStorage.getItem("pseudo");
 
