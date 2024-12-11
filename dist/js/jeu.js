@@ -12,8 +12,6 @@ function showContent(sectionId) {
 
         // Sauvegarder la section actuelle dans sessionStorage
         sessionStorage.setItem("currentSection2", sectionId);
-    } else {
-        console.error(`La section avec l'ID "${sectionId}" n'existe pas sur cette page.`);
     }
 }
 
@@ -52,7 +50,6 @@ buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
 buttons.Fin.addEventListener("click", () => showContent("finjeu"));
-
 
 
 // Alerte message pour afficher quels touches utiliser pour jouer

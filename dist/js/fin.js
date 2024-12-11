@@ -1,18 +1,3 @@
-const lignesSection = document.getElementById("lignes");
-const shieldSection = document.getElementById("shield");
-const header = document.querySelector("header");
-
-// Verifie si l'element existe
-const isVisible = (element) => {
-    return element && element.offsetParent !== null; // Confirmer que l'élément existe et est visible
-};
-
-// Lorsque l'une des sections est visible, modifiez les styles du header
-if (isVisible(lignesSection) || isVisible(shieldSection)) {
-    header.style.padding = "0";
-    header.style.display = "none";
-}
-
 const container = document.getElementById("lignes");
 const shield = document.getElementById("shield");
 

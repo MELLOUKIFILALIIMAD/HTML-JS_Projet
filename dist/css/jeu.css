@@ -150,3 +150,8 @@ a:hover {
     background-color: rgb(194, 89, 89);
     opacity: 60%;
 }
+
+#timerDisplay {
+    display: flex;
+    justify-content: center;
+}

@@ -19,17 +19,26 @@ let playerStats = {
 
 // Variables du jeu
 let lasers = [];
-let startTime = Date.now();
 let level = 1;
-let gameRunning = true;
+let gameRunning;
+
+let startTime;
+
+
+// Associe la fonction au clic sur le bouton
+document.getElementById("startButton").addEventListener("click", startTimer);
+
+const playerImage = new Image();
+playerImage.src = "../image/adventurier.png";
 
 // Setup du joueur
 const player = {
     x: canvas.width / 2,
     y: canvas.height / 2,
-    width: 20,
-    height: 20,
+    width: 50,
+    height: 50,
     color: "white",
+    image: playerImage,
     moveUp: false,
     moveDown: false,
     moveLeft: false,
@@ -95,16 +104,16 @@ function spawnLaser() {
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 0 : 0); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 1.2 : 2); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
         break;
     case "down":
-        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 0 : 0);
+        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 1.2 : 2);
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 0 : 0);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 1.2 : 2);
         break;
     case "right":
-        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 0 : 0);
+        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 1.2 : 2);
         break;
     }
 
@@ -114,9 +123,11 @@ function spawnLaser() {
 function findejeu() {
     const fin = document.getElementById("Fin");
     if (fin) {
-        
+        fin.style.display = "";
     }
 }
+
+document.getElementById("Fin").style.display = "none";
 
 // Mettre à jour la logique du jeu
 function update() {
@@ -151,10 +162,11 @@ function update() {
 
     // Ameliorer le niveau avec le temps
     const elapsedTime = (Date.now() - startTime) / 1000;
-    if (elapsedTime > 40) level = 2;
-    if (elapsedTime > 60) {
+    if (elapsedTime > 20) level = 2;
+    if (elapsedTime > 30) {
         alert("Vous avez gagné");
         alert("Passer à la fin..");
+        findejeu();
         gameRunning = false;
     }
 }
@@ -164,8 +176,13 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Dessiner le joueur
-    ctx.fillStyle = player.color;
-    ctx.fillRect(player.x, player.y, player.width, player.height);
+    if (player.image.complete) { // Vérifie si l'image est chargée
+        ctx.drawImage(player.image, player.x, player.y, player.width, player.height);
+    } else {
+        // En cas de problème de chargement, utilisez une couleur de secours
+        ctx.fillStyle = player.color;
+        ctx.fillRect(player.x, player.y, player.width, player.height);
+    }
 
     // Dessiner les laser
     lasers.forEach((laser) => laser.draw());
@@ -174,6 +191,12 @@ function draw() {
     ctx.fillStyle = "white";
     ctx.font = "20px Arial";
     ctx.fillText(`HP: ${playerStats.hp}`, 10, 20);
+
+    if (startTime) {
+        const elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+        ctx.fillText(`Time: ${elapsedTime}s`, 10, 50);
+        ctx.fillText(`Level: ${level}`, 10, 80);
+    }
 
     // Arreter le jeu si hp <= 0
     if (playerStats.hp <= 0) {
@@ -186,12 +209,21 @@ function draw() {
 
 // Boucle de jeu principale
 function gameLoop() {
-    if (!gameRunning) return;
-    
+    if (!gameRunning || !startTime) return;
+
     update();
     draw();
 
     requestAnimationFrame(gameLoop);
+}
+
+
+function startTimer() {
+    startTime = Date.now();
+    document.getElementById("timerDisplay").innerText = "Le jeu a commencé !";
+    console.log("Timer démarré :", startTime);
+    gameRunning = true;
+    gameLoop(); // Commencez la boucle après avoir cliqué
 }
 
 
@@ -202,6 +234,3 @@ document.getElementById("recommencer").style.display = "none";
 setInterval(() => {
     if (gameRunning) spawnLaser();
 }, playerStats.laserCooldown);
-
-// Commencer le jeu
-gameLoop();

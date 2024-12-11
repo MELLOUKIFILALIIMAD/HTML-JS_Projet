@@ -11,13 +11,13 @@
     <script type="module" src="../js/fin.js"></script>
 </head>
 <body>
-    <header>
-        <h1>
-            La Quête du Magicien
-        </h1>
-    </header>
-
     <div id="prologue" class="section">
+        <header>
+            <h1>
+                La Quête du Magicien
+            </h1>
+        </header>
+
         <section id="Prologue">
             <h3>
                 Prologue:
@@ -49,6 +49,12 @@
 </div>
 
     <div id="donjon" class="section">
+        <header>
+            <h1>
+                La Quête du Magicien
+            </h1>
+        </header>
+
         <section id="Donjon">
             <h3>
                 Entrée du Donjon
@@ -79,6 +85,12 @@
     </div>
 
     <div id="porte" class="section">
+        <header>
+            <h1>
+                La Quête du Magicien
+            </h1>
+        </header>
+
         <img class="image" id="jeu1alerte" src="../image/porte1.png" alt="Ceci est la première porte du Donjon">
         <img class="image" id="Jeu2" src="../image/porte2.png" alt="Ceci est la deuxième porte du Donjon">
         <div class="centrer">
@@ -87,6 +99,12 @@
     </div>
     
     <div id="jeu1" class="section">
+        <header>
+            <h1>
+                La Quête du Magicien
+            </h1>
+        </header>
+
         <form id="RéponseForm">
             <label>
                 <em>
@@ -115,6 +133,12 @@
     </div>
 
     <div id="accesjeu" class="section">
+        <header>
+            <h1>
+                La Quête du Magicien
+            </h1>
+        </header>
+
         <form id="Commencer">
             <button id="Begin">Commencer</button>
         </form>
@@ -123,20 +147,26 @@
     </div>
 
     <div id="jeu" class="section">
+        <p id="timerDisplay">
+            <button id="startButton">Commencer le jeu</button>
+            Timer pas encore commencé.</p>
+
+        
         <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
         <a id="recommencer" href="./choix.html"> Recommencer </a>
+        
         <button id="Fin">Continuer</button>
+        
         <button id="Retour4">Retour</button>
     </div>
     
     <div id="finjeu" class="section">
-        <div id="lignes">
-            <header></header>
-        </div>
+        <div id="lignes"></div>
             
-            <div id="shield">
-                <img src="../image/boucliersacré.png" alt="Bouclier">
-            </div>
+        <div id="shield">
+            <img src="../image/boucliersacré.png" alt="Bouclier">
+        </div>
     </div>
 
 </body>

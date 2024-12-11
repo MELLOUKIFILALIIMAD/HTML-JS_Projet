@@ -1,3 +1,11 @@
+body {
+    background-image: url('../image/La\ Quete\ du\ Magicien3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #F5FFFA; /* Blanc menthe pour le texte global */
+    font-family: 'Arial', sans-serif;
+}
 /* Main Navigation Link Styling */
 a {
     text-decoration: unset;
@@ -57,14 +65,6 @@ section {
 }
 
 /* General Body Styling */
-body {
-    background-image: url('../image/La\ Quete\ du\ Magicien3.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #F5FFFA; /* Blanc menthe pour le texte global */
-    font-family: 'Arial', sans-serif;
-}
 
 
 .button-link {
