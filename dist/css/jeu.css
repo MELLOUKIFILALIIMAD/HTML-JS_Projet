@@ -21,7 +21,7 @@
     font-size: 20px;
 }
 
-#donjon {
+#introduction {
     margin-top: 20px;
     background-image: url('../image/La\ Quete\ du\ Magicien1.png');
     background-size: cover;
@@ -37,7 +37,7 @@
     transition-delay: 0.15s;
 }
 
-#donjon:hover {
+#introduction:hover {
     font-size: 20px;
 }
 
@@ -67,6 +67,13 @@ header {
     font-family: 'Georgia', serif; 
     font-size: 24px;
     box-shadow: 10px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    font-size: 24px;
+    box-shadow: 10px 2px 10px rgba(0, 0, 0, 0.5);
+    background-color: #1a1a1a;
+    color: #fff;
 }
 
 .image {
@@ -154,4 +161,17 @@ a:hover {
 #timerDisplay {
     display: flex;
     justify-content: center;
+}
+.chapitre4² {
+    animation: fadeOut 5s forwards; /* Animation qui s'exécute une fois */
+}
+
+@keyframes fadeOut {
+from {
+    opacity: 1; /* Début à 100% */
+}
+to {
+    opacity: 0; /* Fin à 0% */
+    display: none;
+}
 }

@@ -13,8 +13,8 @@ if (isNaN(playerStatsFromLocalStorage.intelligence)) playerStatsFromLocalStorage
 // Stats du joueur (personnalisées par les valeurs des stats)
 let playerStats = {
     hp: 10 + (playerStatsFromLocalStorage.force * 2), // HP basé sur la Force
-    speed: 3.5 + (playerStatsFromLocalStorage.agility * 0.5), // Vitesse de base augmentée par Agilité
-    laserCooldown: 120 + (playerStatsFromLocalStorage.intelligence * 25) // Cooldown des lasers réduit par Intelligence
+    speed: 2.5 + (playerStatsFromLocalStorage.agility * 0.25), // Vitesse de base augmentée par Agilité
+    laserCooldown: 120 + (playerStatsFromLocalStorage.intelligence * 15) // Cooldown des lasers réduit par Intelligence
 };
 
 // Variables du jeu
@@ -44,6 +44,8 @@ const player = {
     moveLeft: false,
     moveRight: false
 };
+
+
 
 // Setup des lasers
 class Laser {
@@ -81,6 +83,7 @@ class Laser {
     }
 }
 
+
 // Controles du jeu
 document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp") player.moveUp = true;
@@ -104,16 +107,16 @@ function spawnLaser() {
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 1.2 : 2); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 1 : 2); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
         break;
     case "down":
-        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 1.2 : 2);
+        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 1 : 2);
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 1.2 : 2);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 1 : 2);
         break;
     case "right":
-        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 1.2 : 2);
+        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 1 : 2);
         break;
     }
 

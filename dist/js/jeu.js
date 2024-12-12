@@ -29,9 +29,9 @@ function recommencer(){
 const buttons = {
     Debut: document.getElementById("Debut"),
     Portes: document.getElementById("Portes"),
-    jeu1alerte: document.getElementById("jeu1alerte"),
-    Jeu2: document.getElementById("Jeu2"),
-    Begin: document.getElementById("Begin"),
+    jeu1: document.getElementById("jeu1"),
+    Begin: document.getElementById("jeu2"),
+    jeu2: document.getElementById("Begin"),
     Retour1: document.getElementById("Retour1"),
     Retour2: document.getElementById("Retour2"),
     Retour3: document.getElementById("Retour3"),
@@ -40,16 +40,16 @@ const buttons = {
 };
 
 // Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
-buttons.Debut.addEventListener("click", () => showContent("donjon"));
-buttons.Portes.addEventListener("click", () => showContent("porte"));
-buttons.jeu1alerte.addEventListener("click", () => showContent("jeu1"));
-buttons.Jeu2.addEventListener("click", () => showContent("accesjeu"));
-buttons.Begin.addEventListener("click", () => showContent("jeu"));
+buttons.Debut.addEventListener("click", () => showContent("introduction"));
+buttons.Portes.addEventListener("click", () => showContent("chapitre1.5"));
+buttons.jeu1.addEventListener("click", () => showContent("chapitre2"));
+buttons.Begin.addEventListener("click", () => showContent("accesjeu"));
+buttons.jeu2.addEventListener("click", () => showContent("chapitre3"));
 buttons.Retour1.addEventListener("click", () => showContent("prologue"));
 buttons.Retour2.addEventListener("click", () => showContent("donjon"));
 buttons.Retour3.addEventListener("click", () => showContent("porte"));
 buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
-buttons.Fin.addEventListener("click", () => showContent("finjeu"));
+buttons.Fin.addEventListener("click", () => showContent("chapitre4"));
 
 
 // Alerte message pour afficher quels touches utiliser pour jouer
@@ -65,11 +65,12 @@ function alertejeu(event) {
 // Alerte message pour afficher que l'utilisateur a choisi la porte piege
 function alertejeu1(event) {
     event.preventDefault();
-    const Jeu1 = document.getElementById("jeu1alerte");
+    const Jeu1 = document.getElementById("chapitre2");
     if (Jeu1) {
         alert("Quel dommage! Vous devez maintenant finir le jeu si vous ne voulez pas perdre des points de vie! Et vous ne pouvez pas revenir en arrière !");
     }
 }
+
 
 // fonction pour pouvoir entrer la bonne réponse, si cela est vrai passe au jeu sinon affiche l'indice et message d'alerte
 function verifierReponse(event) {
@@ -132,7 +133,7 @@ window.onload = function() {
     const commencer = document.getElementById("Commencer");
     commencer.addEventListener("click", alertejeu);
 
-    const jeu1 = document.getElementById("jeu1alerte");
+    const jeu1 = document.getElementById("chapitre2");
     jeu1.addEventListener("click", alertejeu1);
 
     const recommencerlejeu = document.getElementById("recommencer");
