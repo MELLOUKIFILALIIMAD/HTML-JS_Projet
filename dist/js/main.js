@@ -69,7 +69,7 @@ function removePseudo() {
     disableSectionButtons();
 }
 
-// Attachez explicitement des fonctions à l'objet window si nécessaire globalement
+// Pouvoir utiliser la commande showContent("IdSection") en console
 window.showContent = showContent;
 
 window.onload = function() {

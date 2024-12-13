@@ -1,52 +1,64 @@
+/* Style général */
 body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
     overflow: hidden;
-}
-
-.line {
-    position: absolute;
-    background-color: black;
-    width: 2px;
-    height: 0px;
-    left: 50%;
-    top: 50%;
-    transform-origin: center;
-    transform: translate(-50%, -50%);
-    animation: grow 3s ease-in-out forwards;
-}
-
-@keyframes grow {
-    0% {
-        height: 0;
-    }
-    100% {
-        height: 300vh;
-    }
-}
-
-#shield {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(255,215,0,1) 10%, transparent 70%);
-    border-radius: 50%;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
-    animation: fadeIn 1.5s ease-in-out 3s forwards; /* Bouclier apparaît après 3s */
-    opacity: 0;
+    flex-direction: column;
+    }
+
+/* Style pour les crédits */
+#credits {
+    position: absolute;
+    bottom: -100%; /* Position de départ en dehors de l'écran */
+    width: 100%;
+    text-align: center;
+    animation: scrollCredits 10s linear forwards; /* Durée et animation */
 }
 
-#shield img {
-    width: 100px;
-    height: auto;
+@keyframes scrollCredits {
+    0% { bottom: -100%; opacity: 1; }   /* Apparait en bas*/
+    80% { bottom: 100%; opacity: 1; }   /* Commence à disparaitre*/
+    100% { bottom: 100%; opacity: 0; } /* Disparaît en haut */
 }
 
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
+/* Style pour le titre */
+#title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    opacity: 0; /* Invisible au départ */
+    animation: showTitle 15s ease-in-out 5s forwards; /* Pause après les crédits */
+}
+
+@keyframes showTitle {
+    0% { opacity: 0; }
+    50% { opacity: 1; } /* Apparait doucement*/
+    100% { opacity: 0; } /* Disparaît doucement */
+}
+
+footer {
+    position: absolute;
+    bottom: 5%; /* Position près du bas de l'écran */
+    left: 50%;
+    transform: translateX(-50%); /* Centrer horizontalement */
+    font-size: 1.5rem; /* Taille ajustée pour un pied de page */
+    color: white;
+    opacity: 0; /* Invisible au départ */
+    animation: showFooter 15s ease-in-out forwards; /* Animation fluide */
+}
+
+/* Animation pour faire apparaître et stabiliser le footer */
+@keyframes showFooter {
+    0% { opacity: 0;}
+    50% { opacity: 0;}
+    100% { opacity: 1;} /* Apparait doucement*/
 }
