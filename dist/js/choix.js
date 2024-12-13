@@ -18,7 +18,6 @@ function showContent(sectionId) {
     }
 }
 
-
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
     Start: document.getElementById("Start"),

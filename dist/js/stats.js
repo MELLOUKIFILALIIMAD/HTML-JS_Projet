@@ -103,6 +103,7 @@ export function initializeStats() {
         }
     });
 
+    updateStatLimits(); // En cas de changement de page, limite reste la meme
     const forceValue = parseInt(localStorage.getItem("Force") || 0, 6); // Importe la valeur de "Force" du localStorage
     updateHP(forceValue);   // Renvoie la valeur de forceValue à la fonction updateHP
 }

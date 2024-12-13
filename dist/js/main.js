@@ -1,4 +1,5 @@
 // Fonction pour afficher la section sélectionnée et cacher le reste
+// Fonction redondante mais pas d'autre solution
 function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");

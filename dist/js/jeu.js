@@ -28,34 +28,34 @@ function recommencer(){
 // Appeler les ids pour attribuer aux boutons le lien
 const buttons = {
     Debut: document.getElementById("Debut"),
-    Portes: document.getElementById("Portes"),
+    commencer: document.getElementById("Commencer"),
+    chemin1: document.getElementById("chemin1"),
+    chemin2: document.getElementById("chemin2"),
     jeu1: document.getElementById("jeu1"),
-    Begin: document.getElementById("jeu2"),
-    jeu2: document.getElementById("Begin"),
+    jeu2: document.getElementById("jeu2"),
     Retour1: document.getElementById("Retour1"),
     Retour2: document.getElementById("Retour2"),
     Retour3: document.getElementById("Retour3"),
-    Retour4: document.getElementById("Retour4"),
-    Fin: document.getElementById("Fin")
+    Fin: document.getElementById("Fin"),
 };
 
 // Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
 buttons.Debut.addEventListener("click", () => showContent("introduction"));
-buttons.Portes.addEventListener("click", () => showContent("chapitre1.5"));
+buttons.commencer.addEventListener("click", () => showContent("chapitre1"));
+buttons.chemin1.addEventListener("click", () => showContent("chapitre1.5"));
+buttons.chemin2.addEventListener("click", () => showContent("Defaite"));
 buttons.jeu1.addEventListener("click", () => showContent("chapitre2"));
-buttons.Begin.addEventListener("click", () => showContent("accesjeu"));
 buttons.jeu2.addEventListener("click", () => showContent("chapitre3"));
 buttons.Retour1.addEventListener("click", () => showContent("prologue"));
-buttons.Retour2.addEventListener("click", () => showContent("donjon"));
-buttons.Retour3.addEventListener("click", () => showContent("porte"));
-buttons.Retour4.addEventListener("click", () => showContent("accesjeu"));
+buttons.Retour2.addEventListener("click", () => showContent("introduction"));
+buttons.Retour3.addEventListener("click", () => showContent("chapitre1.5"));
 buttons.Fin.addEventListener("click", () => showContent("chapitre4"));
 
 
 // Alerte message pour afficher quels touches utiliser pour jouer
 function alertejeu(event) {
     event.preventDefault();
-    const Commencer = document.getElementById("Commencer");
+    const Commencer = document.getElementById("jeu2");
     if (Commencer) {
         alert("Utilisez les flèches pour bouger votre personnage, Evitez les lasers!");
         alert("Survivez 60 secondes pour réussir.");
@@ -65,7 +65,7 @@ function alertejeu(event) {
 // Alerte message pour afficher que l'utilisateur a choisi la porte piege
 function alertejeu1(event) {
     event.preventDefault();
-    const Jeu1 = document.getElementById("chapitre2");
+    const Jeu1 = document.getElementById("jeu1");
     if (Jeu1) {
         alert("Quel dommage! Vous devez maintenant finir le jeu si vous ne voulez pas perdre des points de vie! Et vous ne pouvez pas revenir en arrière !");
     }
@@ -80,7 +80,7 @@ function verifierReponse(event) {
 
     if (userAnswer === correctAnswer) {
         alert("Bravo ! Bonne réponse.");
-        showContent("accesjeu"); // Change de section
+        showContent("chapitre3"); // Change de section
     } else {
         alert("Mauvaise réponse. Essayez encore !");
         document.getElementById("indice").style.display = "block"; // Affiche l'indice
@@ -130,10 +130,10 @@ window.onload = function() {
     const form = document.getElementById("RéponseForm");
     form.addEventListener("submit", verifierReponse);
 
-    const commencer = document.getElementById("Commencer");
+    const commencer = document.getElementById("jeu2");
     commencer.addEventListener("click", alertejeu);
 
-    const jeu1 = document.getElementById("chapitre2");
+    const jeu1 = document.getElementById("jeu1");
     jeu1.addEventListener("click", alertejeu1);
 
     const recommencerlejeu = document.getElementById("recommencer");
