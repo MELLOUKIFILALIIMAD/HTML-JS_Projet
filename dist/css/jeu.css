@@ -178,3 +178,23 @@ to {
     display: none;
 }
 }
+
+h2 {
+    color: red;
+    display: flex;
+    justify-content: center;
+    border: ridge #1a1a1a;
+    background-color: #1a1a1a;
+    padding: 80px;
+}
+
+#Defaite {
+    padding: 100px;
+    border: groove;
+}
+
+.defaite {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}

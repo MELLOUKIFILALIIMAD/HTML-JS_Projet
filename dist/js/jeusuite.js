@@ -22,6 +22,7 @@ let lasers = [];
 let level = 1;
 let gameRunning;
 
+// Variable pour afficher le temps du jeu...
 let startTime;
 
 

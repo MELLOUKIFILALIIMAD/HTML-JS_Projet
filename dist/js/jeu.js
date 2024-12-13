@@ -87,16 +87,9 @@ function verifierReponse(event) {
     }
 }
 
-function pagechoix() {
-    const choix = document.getElementById("pagechoix");
-    if (choix) {
-        sessionStorage.clear();
-    }
-}
-
-
+// Quand la page est chargé, vider le sessionStorage
 document.addEventListener("DOMContentLoaded", () => {
-    sessionStorage.clear(); // vide les données stockées dans le sessionStorage
+    sessionStorage.clear(); // == Eviter les problèmes: Page de Defaite
 });
 
 window.showContent = showContent;
@@ -123,9 +116,6 @@ window.onload = function() {
             element.textContent = savedPseudo;
         });
     }
-
-    const choix = document.getElementById("pagechoix");
-    choix.addEventListener("click", pagechoix);
 
     const form = document.getElementById("RéponseForm");
     form.addEventListener("submit", verifierReponse);
