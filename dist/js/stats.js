@@ -26,18 +26,6 @@ function updateStatLimits() {
         }
     });
 
-    // Limiter chaque statistique à un maximum de 5 points
-    stats.forEach(stat => {
-        const input = document.getElementById(stat);
-        if (input) {
-            const currentValue = parseInt(input.value || 0, 6);
-            if (currentValue > MAX_POINTS_PER_STAT) {
-                input.value = MAX_POINTS_PER_STAT; // Réduire à 5 si elle dépasse la limite individuelle
-                localStorage.setItem(stat, MAX_POINTS_PER_STAT);  // Attribuer à chaque stat la valeur max possible à attribuer(5)
-            }
-        }
-    });
-
     // Mettre à jour l'affichage des points restants
     const pointsLeftDisplay = document.getElementById("pointsLeft");
     if (pointsLeftDisplay) {
@@ -71,8 +59,8 @@ export function initializeStats() {
     } else {
         const initialHP = 10;   // SI ne trouve pas de valeur initial hp dans le local storage => donne 10
         localStorage.setItem(HP, 10);   // Ajouter la valeur de HP intial dans le localstorage
-        hpInput.value = initialHP;  // Implémentation du HP
-        hpDisplay.textContent = initialHP; // Affichage du HP
+        hpInput.value = initialHP; 
+        hpDisplay.textContent = initialHP;
     }
     
     // N'apporte presque rien au code sauf pour le fait de la fluidité pour l'attribution des stats
@@ -90,7 +78,7 @@ export function initializeStats() {
             
             input.addEventListener("input", () => {
                 const value = parseInt(input.value || 0, 6);
-                display.textContent = value;
+                display.textContent = value;    // Mettre à jour automatiquement les valeurs affichées
                 localStorage.setItem(stat, value);
                 
                 // Si Force change, mettre à jour Santé
@@ -113,7 +101,7 @@ export function getPlayerStats() {
     return {
         hp: parseInt(localStorage.getItem(HP) || 10, 20),   // Valeur max pour HP entre 10 et 2O dependant de "Force"
         force: parseInt(localStorage.getItem("Force") || 0, 6), // Valeur max pour "Force" entre 0 et 5 (si 5 au lieu de 6 = ne fonctionne pas)
-        intelligence: parseInt(localStorage.getItem("Intelligence") || 0, 6),   // Valeur max pour "Intelligence" entre 0 et 5
-        agility: parseInt(localStorage.getItem("Agilité") || 0, 6)  // Valeur max pou "Agilité" entre 0 et 5
+        intelligence: parseInt(localStorage.getItem("Intelligence") || 0, 6), 
+        agility: parseInt(localStorage.getItem("Agilité") || 0, 6)
     };
 }

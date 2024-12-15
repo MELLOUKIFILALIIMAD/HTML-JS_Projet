@@ -3,10 +3,10 @@ const shield = document.getElementById("shield");
 
 // Génère plusieurs lignes depuis le centre
 for (let i = 0; i < 600; i++) {
-    const line = document.createElement("div");
-    line.classList.add("line");
+    const line = document.createElement("div"); // Crée un élément <div> à chaque itération
+    line.classList.add("line"); // Ajoute une classe "line" à cet élément
     line.style.transform = `translate(-50%, -50%) rotate(${i * (360 / 300)}deg)`; // Répartit les lignes en cercle
-    container.appendChild(line);
+    container.appendChild(line); // Ajoute le div à l'intérieur de l'élément "container"
 }
 
 // Ajout d'une lueur dorée autour du bouclier

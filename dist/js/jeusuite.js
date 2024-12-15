@@ -102,25 +102,19 @@ document.addEventListener("keyup", (e) => {
 
 // Faire apparaître des lasers
 function spawnLaser() {
-    const directions = ["up", "down", "left", "right"];
+    const directions = ["up", "left"];
     const direction = directions[Math.floor(Math.random() * directions.length)];
     let laser;
 
     switch (direction) {
     case "up":
-        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 10 + level, level === 1 ? "green" : "red", "up", level === 1 ? 1 : 2); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
-        break;
-    case "down":
-        laser = new Laser(Math.random() * canvas.width, -80, 20, 80, 10 + level, level === 1 ? "green" : "red", "down", level === 1 ? 1 : 2);
+        laser = new Laser(Math.random() * canvas.width, canvas.height, 20, 80, 8 + level, level === 1 ? "green" : "red", "up", level === 1 ? 1 : 2); // level === 1 ? verifie si c'est le niveau 1 ça fait 2.5 degats sinon 5 degats (et autre = level 2)
         break;
     case "left":
-        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "left", level === 1 ? 1 : 2);
-        break;
-    case "right":
-        laser = new Laser(-80, Math.random() * canvas.height, 80, 20, 10 + level, level === 1 ? "green" : "red", "right", level === 1 ? 1 : 2);
+        laser = new Laser(canvas.width, Math.random() * canvas.height, 80, 20, 8 + level, level === 1 ? "green" : "red", "left", level === 1 ? 1 : 2);
         break;
     }
-
+    // 20 = largeur, 80 = hauteur, 8 = vitesse du laser
     lasers.push(laser);
 }
 
@@ -150,7 +144,7 @@ function update() {
         laser.move();
 
         // Vérifiez si le laser touche le joueur
-        if (laser.x < player.x + player.width &&
+        if (laser.x < player.x + player.width && // Si laser x < player.x et sa largeur ... alors hp -= 1 "green" : 2 "red"
             laser.x + laser.width > player.x &&
             laser.y < player.y + player.height &&
             laser.y + laser.height > player.y) {
@@ -197,9 +191,9 @@ function draw() {
     ctx.fillText(`HP: ${playerStats.hp}`, 10, 20);
 
     if (startTime) {
-        const elapsedTime = Math.floor((Date.now() - startTime) / 1000);
-        ctx.fillText(`Time: ${elapsedTime}s`, 10, 50);
-        ctx.fillText(`Level: ${level}`, 10, 80);
+        const elapsedTime = Math.floor((Date.now() - startTime) / 1000); // le temps commence à 0
+        ctx.fillText(`Time: ${elapsedTime}s`, 10, 50); // 10 et 50 sont juste les positions
+        ctx.fillText(`Level: ${level}`, 10, 80); // Lvl 1: 0-19s Lvl 2: 20-30secondes
     }
 
     // Arreter le jeu si hp <= 0
@@ -225,7 +219,7 @@ function gameLoop() {
 function startTimer() {
     startTime = Date.now();
     document.getElementById("timerDisplay").innerText = "Le jeu a commencé !";
-    console.log("Timer démarré :", startTime);
+    console.log("Timer démarré :", startTime); // Verifier si le timer marche
     gameRunning = true;
     gameLoop(); // Commencez la boucle après avoir cliqué
 }

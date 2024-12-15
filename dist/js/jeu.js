@@ -15,12 +15,11 @@ function showContent(sectionId) {
     }
 }
 
+// fonction pour afficher l'alerte quand on meurt au jeu
 function recommencer(){
     const recommencerjeu = document.getElementById("recommencer");
     if (recommencerjeu) {
         alert("Vous êtes mort, vous devez maintenant recommencer depuis le debut. Veuillez choisir vos stats.");
-        alert("Veuillez choisir different statistiques");
-        return recommencerjeu;
     }
     return null;
 }
@@ -75,7 +74,7 @@ function alertejeu1(event) {
 // fonction pour pouvoir entrer la bonne réponse, si cela est vrai passe au jeu sinon affiche l'indice et message d'alerte
 function verifierReponse(event) {
     event.preventDefault(); // Empêche la soumission par défaut du formulaire
-    const userAnswer = document.getElementById("reponse").value.trim().toLowerCase();
+    const userAnswer = document.getElementById("reponse").value.trim().toLowerCase(); // Transforme les majuscules en minuscules pour la réponse
     const correctAnswer = "souffle";
 
     if (userAnswer === correctAnswer) {
@@ -118,14 +117,14 @@ window.onload = function() {
     }
 
     const form = document.getElementById("RéponseForm");
-    form.addEventListener("submit", verifierReponse);
+    form.addEventListener("submit", verifierReponse); // Appuyer sur Entrer pour passer à la suite
 
     const commencer = document.getElementById("jeu2");
-    commencer.addEventListener("click", alertejeu);
+    commencer.addEventListener("click", alertejeu); // Clicker sur le bouton pour afficher l'alerte
 
     const jeu1 = document.getElementById("jeu1");
-    jeu1.addEventListener("click", alertejeu1);
+    jeu1.addEventListener("click", alertejeu1); // idem
 
     const recommencerlejeu = document.getElementById("recommencer");
-    recommencerlejeu.addEventListener("click", recommencer);
+    recommencerlejeu.addEventListener("click", recommencer); // idem
 };

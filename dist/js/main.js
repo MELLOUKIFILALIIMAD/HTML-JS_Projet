@@ -25,7 +25,7 @@ const buttons = {
     Jeu: document.getElementById("S4"),
 };
 
-// Ajouter un eventlistener à chaque bouton
+// Ajouter un evenement à chaque bouton
 buttons.Accueil.addEventListener("click", () => showContent("Accueil"));
 buttons.Histoire.addEventListener("click", () => showContent("Histoire"));
 buttons.Aide.addEventListener("click", () => showContent("Aide"));
@@ -50,7 +50,7 @@ function enableSectionButtons() {
 function applyPseudo() {
     const pseudo = document.getElementById("pseudoInput").value;
     document.querySelectorAll(".pseudo").forEach(element => {
-        element.textContent = pseudo;
+        element.textContent = pseudo; // Afficher le pseudo à chaque class .pseudo
     });
     localStorage.setItem("pseudo", pseudo); // Save the pseudo to localStorage
 
@@ -105,13 +105,13 @@ window.onload = function() {
     // Ajouter un écouteur d'événement pour la soumission du formulaire
     document.getElementById("pseudoForm").addEventListener("submit", function(event) {
         event.preventDefault(); // Empêcher le comportement par défaut de soumission du formulaire
-        applyPseudo(); // Appeler la fonction pour appliquer et sauvegarder le pseudo
-        showContent("Histoire"); // Afficher la section 'Histoire'
+        applyPseudo();
+        showContent("Histoire");
     });
 
     document.getElementById("resetPseudo").addEventListener("click", function(event) {
         event.preventDefault(); // Empêcher le comportement par défaut du bouton
-        removePseudo(); // Supprimer le pseudo
+        removePseudo();
         showContent("Accueil"); // Maintenir la page d'Accueil en cas de soucis
     });
 };
