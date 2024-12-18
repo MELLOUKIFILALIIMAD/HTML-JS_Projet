@@ -1,7 +1,10 @@
 const container = document.getElementById("lignes");
 const shield = document.getElementById("shield");
 
-// Génère plusieurs lignes depuis le centre
+
+/**
+ * Génère plusieurs lignes depuis le centre de la page
+ */
 for (let i = 0; i < 600; i++) {
     const line = document.createElement("div"); // Crée un élément <div> à chaque itération
     line.classList.add("line"); // Ajoute une classe "line" à cet élément
@@ -17,7 +20,11 @@ setTimeout(() => {
 // Téléportation et interaction du bouclier
 let hoverStartTime = null;
 
-// Déplace le bouclier à un endroit aléatoire
+/**
+ * Déplace le bouclier à un endroit aléatoire
+ * @function teleportShield
+ * @returns {void}
+ */
 function teleportShield() {
     const randomX = Math.random() * (window.innerWidth - 200);
     const randomY = Math.random() * (window.innerHeight - 200);
@@ -25,7 +32,9 @@ function teleportShield() {
     shield.style.top = `${randomY}px`;
 }
 
-// Si la souris survole trop longtemps, téléporte le bouclier
+/**
+ * Si la souris survole le bouclier plus que 200ms => bouclier se téléporte
+ */
 shield.addEventListener("mouseenter", () => {
     hoverStartTime = Date.now();
 
@@ -39,12 +48,16 @@ shield.addEventListener("mouseenter", () => {
     }, 200);
 });
 
-// Si la souris quitte le bouclier avant 200ms, réinitialise
+/**
+ * Si la souris survole sans clicker le bouclier en moins de 200ms, bouclier se téléporte
+ */
 shield.addEventListener("mouseleave", () => {
     hoverStartTime = null;
 });
 
-// Redirection si l'utilisateur clique sur le bouclier
+/**
+ * Redirection vers la dernière page si utilisateur clique sur le bouclier
+ */
 shield.addEventListener("click", () => {
     const hoverDuration = hoverStartTime ? Date.now() - hoverStartTime : 0;
 

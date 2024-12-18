@@ -1,6 +1,11 @@
 import { initializeStats } from './stats.js'; // Importer la fonction
 
-// Fonction pour afficher la section sélectionnée et cacher le reste
+/**
+ * Fonction pour afficher la section sélectionnée et cacher le reste.
+ *
+ * @function showContent
+ * @param {string} sectionId - L'ID de la section à afficher.
+ */
 function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");
@@ -25,7 +30,9 @@ const buttons = {
     Retour: document.getElementById("Retour"),
 };
 
-// Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
+/**
+ * Ajouter un événement à chaque bouton pour afficher la section correspondante.
+ */
 buttons.Start.addEventListener("click", () => showContent("game"));
 buttons.Game.addEventListener("click", () => showContent("next"));
 buttons.Retour.addEventListener("click", () => showContent("game"));
@@ -34,6 +41,11 @@ buttons.Retour.addEventListener("click", () => showContent("game"));
 window.showContent = showContent;
 
 window.onload = function () {
+    /**
+     * Au chargement de la page, afficher la section sauvegardée ou une section par défaut.
+     */
+
+
     // Charger la dernière section visitée depuis localStorage
     const savedSection = localStorage.getItem("currentSection1");
 
@@ -48,7 +60,10 @@ window.onload = function () {
         showContent("start-screen");
     }
 
-    // Charger le pseudo depuis localStorage
+    /**
+     * @constant
+     * Récupérer le pseudo sauvegardé dans localStorage et l'appliquer si disponible.
+     */
     const savedPseudo = localStorage.getItem("pseudo");
 
     if (savedPseudo) {
@@ -58,6 +73,8 @@ window.onload = function () {
         });
     }
 
-    // Initialiser les stats quand le DOM est lancé complètement
+    /**
+     * Ajouter la fonction au chargement de la page
+     */
     initializeStats(); // Appeler la fonction depuis stats.js
 };

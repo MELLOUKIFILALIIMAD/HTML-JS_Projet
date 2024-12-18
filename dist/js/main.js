@@ -1,5 +1,15 @@
-// Fonction pour afficher la section sélectionnée et cacher le reste
-// Fonction redondante mais pas d'autre solution
+/**
+ * Fonction pour afficher la section sélectionnée et cacher le reste.
+ *
+ * @function showContent
+ * @param {string} sectionId - L'ID de la section à afficher.
+ * @returns {void} - ne retourne rien
+ * @example
+ * sectionId = Histoire
+ * Output: [
+ *  Section affichée = Histoire
+ * ]
+ */
 function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".content-section");
@@ -25,13 +35,19 @@ const buttons = {
     Jeu: document.getElementById("S4"),
 };
 
-// Ajouter un evenement à chaque bouton
+/**
+ * Ajouter un événement à chaque bouton pour afficher la section correspondante.
+ */
 buttons.Accueil.addEventListener("click", () => showContent("Accueil"));
 buttons.Histoire.addEventListener("click", () => showContent("Histoire"));
 buttons.Aide.addEventListener("click", () => showContent("Aide"));
 buttons.Jeu.addEventListener("click", () => showContent("Jeu"));
 
-// Fonction pour désactiver les boutons de changement de section
+/**
+ * Fonction pour désactiver les boutons de changement de section.
+ * @function disableSectionButtons
+ * @returns {void}
+ */
 function disableSectionButtons() {
     const buttons = document.querySelectorAll(".section-change-btn");
     buttons.forEach(button => {
@@ -39,7 +55,11 @@ function disableSectionButtons() {
     });
 }
 
-// Fonction pour activer les boutons de changement de section
+/**
+ * Fonction pour activer les boutons de changement de section.
+ * @function enableSectionButtons
+ * @returns {void}
+ */
 function enableSectionButtons() {
     const buttons = document.querySelectorAll(".section-change-btn");
     buttons.forEach(button => {
@@ -47,23 +67,35 @@ function enableSectionButtons() {
     });
 }
 
+/**
+ * Fonction pour appliquer le pseudo entré par l'utilisateur.
+ * Met à jour les éléments avec la classe ".pseudo" et sauvegarde le pseudo dans localStorage.
+ * @function applyPseudo
+ * @returns {void}
+ */
 function applyPseudo() {
     const pseudo = document.getElementById("pseudoInput").value;
     document.querySelectorAll(".pseudo").forEach(element => {
-        element.textContent = pseudo; // Afficher le pseudo à chaque class .pseudo
+        element.textContent = pseudo;
     });
-    localStorage.setItem("pseudo", pseudo); // Save the pseudo to localStorage
+    localStorage.setItem("pseudo", pseudo);
 
     // Activer les boutons de changement de section une fois le pseudo défini
     enableSectionButtons();
 }
 
+/**
+ * Fonction pour retirer le pseudo défini par l'utilisateur.
+ * Réinitialise le contenu des éléments et localStorage.
+ * @function removePseudoµ
+ * @returns {void}
+ */
 function removePseudo() {
     document.querySelectorAll(".pseudo").forEach(element => {
         element.textContent = ""; // Effacer le pseudo affiché
     });
-    document.getElementById("pseudoInput").value = ""; // Effacer le champs d'input
-    localStorage.clear(); // Réinitialiser le localStorage quand le bouton est clické
+    document.getElementById("pseudoInput").value = ""; // Effacer le champ d'input
+    localStorage.clear();
 
     // Désactiver les boutons de changement de section
     disableSectionButtons();
@@ -73,6 +105,10 @@ function removePseudo() {
 window.showContent = showContent;
 
 window.onload = function() {
+    /**
+     * Au chargement de la page, afficher la section sauvegardée ou une section par défaut.
+     */
+
     // Récupérer l'identifiant de la section sauvegardée dans localStorage
     const savedSection = localStorage.getItem("currentSection");
 
@@ -83,32 +119,40 @@ window.onload = function() {
         // Afficher la section sauvegardée
         showContent(savedSection);
     } else {
-        // Par défaut, afficher une section disponible (par exemple "start-screen")
+        // Par défaut, afficher une section disponible (par exemple "Accueil")
         showContent("Accueil");
     }
-    // Récupérer le pseudo sauvegardé dans localStorage
+
+    /**
+     * Récupérer le pseudo sauvegardé dans localStorage et l'appliquer si disponible.
+     */
     const savedPseudo = localStorage.getItem("pseudo");
 
-    // Si un pseudo est sauvegardé, mettre à jour tous les éléments avec l'id "pseudo" pour afficher ce pseudo
+    // Si un pseudo est sauvegardé, mettre à jour tous les éléments avec la classe ".pseudo"
     if (savedPseudo) {
         document.querySelectorAll(".pseudo").forEach(element => {
             element.textContent = savedPseudo;
         });
 
-        // Activer les boutons de changement de section si le pseudo existe
+        // Si pseudo existe:
         enableSectionButtons();
     } else {
-        // Désactiver les boutons de changement de section si aucun pseudo n'est défini
+        // Si aucun pseudo défini:
         disableSectionButtons();
     }
 
-    // Ajouter un écouteur d'événement pour la soumission du formulaire
+    /**
+     * Ajouter un écouteur d'événement pour la soumission du formulaire de pseudo.
+     */
     document.getElementById("pseudoForm").addEventListener("submit", function(event) {
         event.preventDefault(); // Empêcher le comportement par défaut de soumission du formulaire
         applyPseudo();
         showContent("Histoire");
     });
 
+    /**
+     * Ajouter un écouteur d'événement pour réinitialiser le pseudo.
+     */
     document.getElementById("resetPseudo").addEventListener("click", function(event) {
         event.preventDefault(); // Empêcher le comportement par défaut du bouton
         removePseudo();

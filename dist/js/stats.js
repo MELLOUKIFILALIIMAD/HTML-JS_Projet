@@ -1,10 +1,35 @@
-export const stats = ["Force", "Intelligence", "Agilité"]; // Tableau de noms de statistiques
+/**
+ * @module statsModule
+ */
+
+/**
+ * @constant {string[]} stats - Tableau de noms de statistiques.
+ */
+export const stats = ["Force", "Intelligence", "Agilité"];
+
+/**
+ * @constant {string} HP - Le nom de Santé = HP.
+ */
 export const HP = "Santé";
 
 
-const MAX_POINTS = 8;   // Points max à attribuer
-const MAX_POINTS_PER_STAT = 5; // Points maximum par statistique
+/**
+ * @constant {number} MAX_POINTS - Points max à attribuer.
+ */
+const MAX_POINTS = 8;
 
+/**
+ * @constant {number} MAX_POINTS_PER_STAT - Points maximum par statistique
+ */
+const MAX_POINTS_PER_STAT = 5;
+
+
+/**
+ * Met à jour les limites de chaque statistique en fonction du total des points alloués.
+ * 
+ * @function updateStatLimits
+ * @returns {void}
+ */
 function updateStatLimits() {
     let totalPoints = 0;
 
@@ -34,8 +59,12 @@ function updateStatLimits() {
 }
 
 
-
-// Exporter la fonction necessaire pour mettre a jour le HP
+/**
+ * Fonction necessaire pour mettre a jour le HP
+ * 
+ * @param {number} forceValue - valeur de la statistique de Force
+ * @returns {void}
+ */
 export function updateHP(forceValue) {
     const newHP = 10 + (forceValue * 2); // HP de base = 10 et 2 HP additionels par point de Force
     const hpInput = document.getElementById(HP);
@@ -48,7 +77,11 @@ export function updateHP(forceValue) {
     localStorage.setItem(HP, newHP); // Mettre a jour la valeur HP
 }
 
-// Exporter la fonction pour initialiser les stats
+/**
+ * Fonction pour initialiser les stats
+ *
+ * @returns {void}
+ */
 export function initializeStats() {
     const hpInput = document.getElementById(HP);
     const hpDisplay = document.getElementById(`${HP.toLowerCase()}Value`);
@@ -96,7 +129,11 @@ export function initializeStats() {
     updateHP(forceValue);   // Renvoie la valeur de forceValue à la fonction updateHP
 }
 
-// Exporter une fonction pour obtenir les statistiques actuelles du joueur sous forme d'objet
+/**
+ * Fonction pour obtenir les statistiques actuelles du joueur sous forme d'objet.
+ *
+ * @returns {{hp: number, force: number, intelligence: number, agility: number}} - Les stats actuelles de l'utilisateur.
+ */
 export function getPlayerStats() {
     return {
         hp: parseInt(localStorage.getItem(HP) || 10, 20),   // Valeur max pour HP entre 10 et 2O dependant de "Force"

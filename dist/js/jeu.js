@@ -1,3 +1,10 @@
+/**
+ * Fonction pour afficher la section sélectionnée et cacher le reste.
+ *
+ * @function showContent
+ * @param {string} sectionId - L'ID de la section à afficher.
+ * @returns {void}
+ */
 function showContent(sectionId) {
     // Cacher toutes les sections
     const sections = document.querySelectorAll(".section");
@@ -15,7 +22,11 @@ function showContent(sectionId) {
     }
 }
 
-// fonction pour afficher l'alerte quand on meurt au jeu
+/**
+ * Retourner à la page de choix quand l'utilisateur perd au jeu
+ * @function recommencer
+ * @returns {null} {void}
+ */
 function recommencer(){
     const recommencerjeu = document.getElementById("recommencer");
     if (recommencerjeu) {
@@ -24,7 +35,19 @@ function recommencer(){
     return null;
 }
 
-// Appeler les ids pour attribuer aux boutons le lien
+/**
+ * @constant {Object} buttons
+ * @property {HTMLElement} Debut - Bouton pour continuer vers Introduction
+ * @property {HTMLElement} commencer - Bouton pour commencer chapitre1
+ * @property {HTMLElement} chemin1 - Bouton pour aller au chemin 1
+ * @property {HTMLElement} chemin2 - Bouton pour aller au chemin 2
+ * @property {HTMLElement} jeu1 - Bouton pour commencer le jeu 1
+ * @property {HTMLElement} jeu2 - Bouton pour commencer le jeu 2
+ * @property {HTMLElement} Retour1 - Bouton pour retourner vers Prologue
+ * @property {HTMLElement} Retour2 - Bouton pour retourner vers Introduction
+ * @property {HTMLElement} Retour3 - Bouton pour retourner vers le chapitre 1.5
+ * @property {HTMLElement} Fin - Bouton pour le chapitre final
+ */
 const buttons = {
     Debut: document.getElementById("Debut"),
     commencer: document.getElementById("Commencer"),
@@ -38,7 +61,9 @@ const buttons = {
     Fin: document.getElementById("Fin"),
 };
 
-// Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
+/**
+ * Donner aux boutons la fonction pour clicker dessus et se diriger vers la page destinée
+ */
 buttons.Debut.addEventListener("click", () => showContent("introduction"));
 buttons.commencer.addEventListener("click", () => showContent("chapitre1"));
 buttons.chemin1.addEventListener("click", () => showContent("chapitre1.5"));
@@ -51,17 +76,30 @@ buttons.Retour3.addEventListener("click", () => showContent("chapitre1.5"));
 buttons.Fin.addEventListener("click", () => showContent("chapitre4"));
 
 
-// Alerte message pour afficher quels touches utiliser pour jouer
+/**
+ * Affiche une alerte expliquant les touches à utiliser pour jouer.
+ *
+ * @function alertejeu
+ * @param {Event} event - L'événement déclenché (prévention du comportement par défaut).
+ * @returns {void}
+ */
 function alertejeu(event) {
     event.preventDefault();
     const Commencer = document.getElementById("jeu2");
     if (Commencer) {
+        // Alerte message pour afficher quels touches utiliser pour jouer
         alert("Utilisez les flèches pour bouger votre personnage, Evitez les lasers!");
-        alert("Survivez 60 secondes pour réussir.");
+        alert("Survivez 30 secondes pour réussir.");
     }
 }
 
-// Alerte message pour afficher que l'utilisateur a choisi la porte piege
+/**
+ * Alerte message pour afficher que l'utilisateur a choisi la porte piege
+ *
+ * @function alertejeu1
+ * @param {Event} event - L'événement déclenché (prévention du comportement par défaut).
+ * @returns {void}
+ */
 function alertejeu1(event) {
     event.preventDefault();
     const Jeu1 = document.getElementById("jeu1");
@@ -70,8 +108,13 @@ function alertejeu1(event) {
     }
 }
 
-
-// fonction pour pouvoir entrer la bonne réponse, si cela est vrai passe au jeu sinon affiche l'indice et message d'alerte
+/**
+ * Fonction pour pouvoir entrer la bonne réponse, si cela est vrai passe au jeu sinon affiche l'indice et message d'alerte
+ *
+ * @function verifierReponse
+ * @param {Event} event - L'événement déclenché (prévention du comportement par défaut).
+ * @returns {void}
+ */
 function verifierReponse(event) {
     event.preventDefault(); // Empêche la soumission par défaut du formulaire
     const userAnswer = document.getElementById("reponse").value.trim().toLowerCase(); // Transforme les majuscules en minuscules pour la réponse
@@ -79,16 +122,20 @@ function verifierReponse(event) {
 
     if (userAnswer === correctAnswer) {
         alert("Bravo ! Bonne réponse.");
-        showContent("chapitre3"); // Change de section
+        showContent("chapitre3"); // Change de section si reponse correcte
     } else {
         alert("Mauvaise réponse. Essayez encore !");
-        document.getElementById("indice").style.display = "block"; // Affiche l'indice
+        document.getElementById("indice").style.display = "block"; // Affiche l'indice si reponse fausse
     }
 }
 
-// Quand la page est chargé, vider le sessionStorage
+/**
+ * Quand la page est chargé, vider le sessionStorage
+ * @example
+ * Eviter les problèmes de retour page (defaite)
+ */
 document.addEventListener("DOMContentLoaded", () => {
-    sessionStorage.clear(); // == Eviter les problèmes: Page de Defaite
+    sessionStorage.clear();
 });
 
 window.showContent = showContent;
