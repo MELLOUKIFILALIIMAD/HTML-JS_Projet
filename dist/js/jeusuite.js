@@ -5,13 +5,12 @@ const ctx = canvas.getContext("2d");
 import { getPlayerStats } from "./stats.js";
 
 /**
+ * Récupérer les statistiques du joueur depuis stats.js
  * @typedef {Object} PlayerStats
  * @property {number} hp - Points de vie du joueur
  * @property {number} speed - Vitesse du joueur
  * @property {number} laserCooldown - Temps entre chaque laser
  */
-
-// Récupérer les statistiques du joueur depuis stats.js
 const playerStatsFromLocalStorage = getPlayerStats();
 if (isNaN(playerStatsFromLocalStorage.force)) playerStatsFromLocalStorage.force = 0;
 if (isNaN(playerStatsFromLocalStorage.agility)) playerStatsFromLocalStorage.agility = 0;
@@ -171,7 +170,7 @@ function findejeu() {
     }
 }
 
-document.getElementById("Fin").style.display = "none";
+document.getElementById("Fin").style.display = "none"; // 
 
 /**
  * Mettre à jour la logique du jeu y compris les mouvements des joueurs et la détection des collisions.

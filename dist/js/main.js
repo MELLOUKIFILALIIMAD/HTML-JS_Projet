@@ -2,28 +2,28 @@
  * Fonction pour afficher la section sélectionnée et cacher le reste.
  *
  * @function showContent
- * @param {string} sectionId - L'ID de la section à afficher.
+ * @param {string} divId - L'ID de la section à afficher.
  * @returns {void} - ne retourne rien
  * @example
- * sectionId = Histoire
+ * divId = Histoire
  * Output: [
  *  Section affichée = Histoire
  * ]
  */
-function showContent(sectionId) {
+function showContent(divId) {
     // Cacher toutes les sections
-    const sections = document.querySelectorAll(".content-section");
-    sections.forEach(section => (section.style.display = "none"));
+    const divs = document.querySelectorAll(".content-section");
+    divs.forEach(div => (div.style.display = "none"));
 
     // Vérifier si la section demandée existe
-    const selectedSection = document.getElementById(sectionId);
+    const selectedDiv = document.getElementById(divId);
 
-    if (selectedSection) {
+    if (selectedDiv) {
         // Afficher la section demandée
-        selectedSection.style.display = "block";
+        selectedDiv.style.display = "block";
 
         // Sauvegarder la section actuelle dans localStorage
-        localStorage.setItem("currentSection", sectionId);
+        localStorage.setItem("currentSection", divId);
     }
 }
 
@@ -110,14 +110,14 @@ window.onload = function() {
      */
 
     // Récupérer l'identifiant de la section sauvegardée dans localStorage
-    const savedSection = localStorage.getItem("currentSection");
+    const savedDiv = localStorage.getItem("currentSection");
 
     // Vérifier si la section existe sur cette page
-    const sectionExists = savedSection && document.getElementById(savedSection);
+    const divExists = savedDiv && document.getElementById(savedDiv);
 
-    if (sectionExists) {
+    if (divExists) {
         // Afficher la section sauvegardée
-        showContent(savedSection);
+        showContent(savedDiv);
     } else {
         // Par défaut, afficher une section disponible (par exemple "Accueil")
         showContent("Accueil");

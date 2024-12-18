@@ -2,23 +2,23 @@
  * Fonction pour afficher la section sélectionnée et cacher le reste.
  *
  * @function showContent
- * @param {string} sectionId - L'ID de la section à afficher.
+ * @param {string} divId - L'ID de la section à afficher.
  * @returns {void}
  */
-function showContent(sectionId) {
+function showContent(divId) {
     // Cacher toutes les sections
-    const sections = document.querySelectorAll(".section");
-    sections.forEach(section => (section.style.display = "none"));
+    const divs = document.querySelectorAll(".section");
+    divs.forEach(div => (div.style.display = "none"));
 
     // Vérifier si la section demandée existe
-    const selectedSection = document.getElementById(sectionId);
+    const selectedDiv = document.getElementById(divId);
 
-    if (selectedSection) {
+    if (selectedDiv) {
         // Afficher la section demandée
-        selectedSection.style.display = "block";
+        selectedDiv.style.display = "block";
 
-        // Sauvegarder la section actuelle dans sessionStorage
-        sessionStorage.setItem("currentSection2", sectionId);
+        // Sauvegarder la section actuelle dans localStorage
+        localStorage.setItem("currentSection2", divId);
     }
 }
 
@@ -142,14 +142,14 @@ window.showContent = showContent;
 
 window.onload = function() {
     // Charger la dernière section visitée depuis sessionStorage
-    const savedSection = sessionStorage.getItem("currentSection2");
+    const savedDiv = sessionStorage.getItem("currentSection2");
 
     // Vérifier si la section existe sur cette page
-    const sectionExists = savedSection && document.getElementById(savedSection);
+    const divExists = savedDiv && document.getElementById(savedDiv);
 
-    if (sectionExists) {
+    if (divExists) {
         // Afficher la section sauvegardée
-        showContent(savedSection);
+        showContent(savedDiv);
     } else {
         showContent("prologue");
     }
